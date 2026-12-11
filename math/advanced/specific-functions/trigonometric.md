@@ -23,14 +23,21 @@ requires:
 
 ## 円の上を動く点
 
-半径1の円（単位円）の上を動く点を考えます。$x$ 軸の正の向きから反時計回りに角度 $\theta$ 進んだとき、その点の座標が $(\cos\theta, \sin\theta)$ です。
+「三角比」では、原点を中心とする半径 $1$ の半円上の点の座標として、$0°\leq\theta\leq180°$ の範囲で $\cos\theta$、$\sin\theta$ を定義しました。\
+しかし、角どうしを足したり引いたりすると、$120°+90°=210°$ や $30°-60°=-30°$ のように、この範囲を外れる角がすぐに現れます。\
+この記事では角の和や差についての公式を扱うため、どんな角に対しても $\cos\theta$、$\sin\theta$ が決まるように定義を広げます。
 
-- $\cos\theta$：$x$ 座標——横方向の成分
-- $\sin\theta$：$y$ 座標——縦方向の成分
+原点を中心とする半径 $1$ の円を単位円といいます。\
+単位円上の点 $(1,0)$ から出発し、円周に沿って角 $\theta$ だけ回った位置の点を考えます。\
+$\theta$ が正のときは反時計回りに、負のときは時計回りに回ります。\
+$\theta$ が $360°$ より大きいときは、$1$ 周以上回ることになります。\
+この点の座標を $(\cos\theta,\sin\theta)$ と定めます。\
+$0°\leq\theta\leq180°$ では、この点は「三角比」で使った半円上の点と同じなので、値も「三角比」の定義と一致します。
 
 $$\tan\theta = \frac{\sin\theta}{\cos\theta} \quad (\cos\theta \neq 0)$$
 
-以降ではラジアンで角度を表すため、度との対応を確認しておきます。**ラジアンと度の変換**：$\pi \text{ rad} = 180°$（$1 \text{ rad} \approx 57.3°$）
+以降ではラジアンで角度を表すため、度との対応を確認しておきます。**ラジアンと度の変換**：$\pi \text{ rad} = 180°$（$1 \text{ rad} \approx 57.3°$）\
+角をラジアンという実数で表すので、$\sin\theta$、$\cos\theta$ は任意の実数 $\theta$ について値が決まります。
 
 | 角度 | $0°$ | $30°$ | $45°$ | $60°$ | $90°$ |
 |------|------|-------|-------|-------|-------|
@@ -102,6 +109,25 @@ $$\sin(\alpha+\beta) = \cos\alpha\cos\left(\frac{\pi}{2}-\beta\right)+\sin\alpha
 
 $$\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta$$
 
+$\cos(\alpha+\beta)$ を導いたときと同じように、この式で $\beta$ を $-\beta$ に置き換え、$\cos(-\beta)=\cos\beta$、$\sin(-\beta)=-\sin\beta$ を使うと、次が得られます。
+
+$$\sin(\alpha-\beta) = \sin\alpha\cos\beta - \cos\alpha\sin\beta$$
+
+ここまでに導いた $4$ つの式をまとめて、**加法定理**といいます。$\alpha$、$\beta$ はどんな実数でも成り立ちます。
+
+$$
+\begin{aligned}
+\sin(\alpha+\beta) &= \sin\alpha\cos\beta+\cos\alpha\sin\beta \\
+\sin(\alpha-\beta) &= \sin\alpha\cos\beta-\cos\alpha\sin\beta \\
+\cos(\alpha+\beta) &= \cos\alpha\cos\beta-\sin\alpha\sin\beta \\
+\cos(\alpha-\beta) &= \cos\alpha\cos\beta+\sin\alpha\sin\beta
+\end{aligned}
+$$
+
+**例**：$\dfrac{5\pi}{12}=\dfrac{\pi}{4}+\dfrac{\pi}{6}$ です（度で表すと $75°=45°+30°$）。加法定理と最初の表の値を使うと、次のように求められます。
+
+$$\sin\frac{5\pi}{12}=\sin\frac{\pi}{4}\cos\frac{\pi}{6}+\cos\frac{\pi}{4}\sin\frac{\pi}{6}=\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}+\frac{\sqrt2}{2}\cdot\frac{1}{2}=\frac{\sqrt6+\sqrt2}{4}$$
+
 **2倍角の公式**（$\beta = \alpha$ を代入）：
 
 $$\sin 2\alpha = 2\sin\alpha\cos\alpha, \qquad \cos 2\alpha = \cos^2\alpha - \sin^2\alpha$$
@@ -132,6 +158,14 @@ $$\cos^2\frac{\alpha}{2}=\frac{1+\cos\alpha}{2}$$
 
 このとき $\cos\left(2\times\dfrac{\alpha}{2}\right)=\cos\alpha$ となっています。
 
+**例**：$\cos\dfrac{\pi}{8}$ を求めます。半角の公式で $\alpha=\dfrac{\pi}{4}$ とすると、次のようになります。
+
+$$\cos^2\frac{\pi}{8}=\frac{1+\cos\frac{\pi}{4}}{2}=\frac{1}{2}\left(1+\frac{\sqrt2}{2}\right)=\frac{2+\sqrt2}{4}$$
+
+半角の公式で分かるのは $2$ 乗の値なので、平方根をとるときは角の位置から符号を決めます。\
+$\dfrac{\pi}{8}$（$22.5°$）は $0$ と $\dfrac{\pi}{2}$ の間の角なので、単位円上の点の $x$ 座標は正で、$\cos\dfrac{\pi}{8}>0$ です。\
+よって $\cos\dfrac{\pi}{8}=\dfrac{\sqrt{2+\sqrt2}}{2}$ です。
+
 ---
 
 ## 三角関数の合成
@@ -144,7 +178,10 @@ $$\sqrt{a^2+b^2}\sin(\theta+\varphi) = \sqrt{a^2+b^2}\cos\varphi\,\sin\theta + \
 
 $$\cos\varphi = \frac{a}{\sqrt{a^2+b^2}}, \qquad \sin\varphi = \frac{b}{\sqrt{a^2+b^2}}$$
 
-この2式の2乗の和は $\cos^2\varphi+\sin^2\varphi=\dfrac{a^2+b^2}{a^2+b^2}=1$ となり、これは「基本性質」で確認した $\sin^2\theta+\cos^2\theta=1$ の関係と一致します。これは、点 $\left(\dfrac{a}{\sqrt{a^2+b^2}}, \dfrac{b}{\sqrt{a^2+b^2}}\right)$ が単位円上の点であることを意味します。「円の上を動く点」で見たように、$\theta$ を $0$ から $2\pi$ まで動かすと、単位円上のすべての点が $(\cos\theta,\sin\theta)$ の形で表されるので、この点に対応する角 $\varphi$ が存在します。この $\varphi$ をとれば、次の式が成り立ちます。
+この $2$ 式は、分母の $\sqrt{a^2+b^2}$ が $0$ でないとき、つまり $a$、$b$ の少なくとも一方が $0$ でないときに限って意味をもちます。\
+以下では、この場合を考えます。
+
+この $2$ 式の $2$ 乗の和は $\cos^2\varphi+\sin^2\varphi=\dfrac{a^2+b^2}{a^2+b^2}=1$ となり、これは「基本性質」で確認した $\sin^2\theta+\cos^2\theta=1$ の関係と一致します。これは、点 $\left(\dfrac{a}{\sqrt{a^2+b^2}}, \dfrac{b}{\sqrt{a^2+b^2}}\right)$ が単位円上の点であることを意味します。「円の上を動く点」で見たように、$\theta$ を $0$ から $2\pi$ まで動かすと、単位円上のすべての点が $(\cos\theta,\sin\theta)$ の形で表されるので、この点に対応する角 $\varphi$ が存在します。この $\varphi$ をとれば、$a$、$b$ の少なくとも一方が $0$ でないとき、次の式が成り立ちます。
 
 $$a\sin\theta + b\cos\theta = \sqrt{a^2+b^2}\,\sin(\theta+\varphi)$$
 
