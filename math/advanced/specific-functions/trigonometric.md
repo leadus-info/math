@@ -75,7 +75,7 @@ $$\mathrm{PQ}^2 = (\cos\alpha-\cos\beta)^2+(\sin\alpha-\sin\beta)^2$$
 
 $$\mathrm{PQ}^2 = 2-2(\cos\alpha\cos\beta+\sin\alpha\sin\beta)$$
 
-となります。一方、$\mathrm{P}$、$\mathrm{Q}$ をどちらも角度 $-\beta$ だけ回転させても2点間の距離は変わりません（回転不変性）。回転後は角度 $\alpha-\beta$ の点と角度 $0$ の点 $(1,0)$ になるので、同じ整理から
+となります。一方、$\mathrm{P}$、$\mathrm{Q}$ をどちらも原点 $\mathrm{O}$ のまわりに角度 $-\beta$ だけ回転させた点を、$\mathrm{P'}$、$\mathrm{Q'}$ とします。$2$ 点を同じ角だけ回すので、$\angle\mathrm{POQ}=\angle\mathrm{P'OQ'}$ です。また $\mathrm{OP}=\mathrm{OQ}=\mathrm{OP'}=\mathrm{OQ'}=1$ なので、三角形 $\mathrm{OPQ}$ と三角形 $\mathrm{OP'Q'}$ は $2$ 辺とその間の角がそれぞれ等しく、合同です。よって $\mathrm{P'Q'}=\mathrm{PQ}$ です（$\mathrm{P}$、$\mathrm{O}$、$\mathrm{Q}$ が一直線上にあって三角形ができないときも、$\mathrm{PQ}$ は $0$ か $2$ で、回転後も変わりません）。$\mathrm{P'}$、$\mathrm{Q'}$ は角度 $\alpha-\beta$ の点と角度 $0$ の点 $(1,0)$ なので、同じ整理から
 
 $$\mathrm{PQ}^2 = 2-2\cos(\alpha-\beta)$$
 
