@@ -29,7 +29,7 @@
   <text x="195" y="205" font-size="13" text-anchor="end" fill="currentColor">(3, 1)</text>
 
   <!-- boundary line labels -->
-  <text x="280" y="105" font-size="13" fill="currentColor">y = -x+4</text>
+  <text x="280" y="330" font-size="13" fill="currentColor">y = -x+4</text>
   <text x="280" y="170" font-size="13" fill="currentColor">y = x-2</text>
   <text x="108" y="105" font-size="13" fill="currentColor">x = 0</text>
 </svg>
