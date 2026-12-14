@@ -33,9 +33,16 @@ $2$ つのベクトル $\vec{a}$、$\vec{b}$ について、$\vec{a}$ の終点�
 
 実数倍 $k\vec{a}$ は、向きはそのまま（$k<0$ なら逆向き）で長さを $|k|$ 倍したベクトルです。特に $k=-1$ のとき、$-\vec{a}$ は $\vec{a}$ と大きさが同じで向きが反対のベクトルを表します。$\vec{a}+(-\vec{a})$ は始点と終点が一致する、大きさ $0$ のベクトルです。これを**零ベクトル**といい、$\vec{0}$ と書きます。零ベクトルの向きは考えません。
 
-差 $\vec{a}-\vec{b}$ は $\vec{a}+(-\vec{b})$ と定めます。$\vec{a}$ と $\vec{b}$ の始点をそろえると、$\vec{a}-\vec{b}$ は $\vec{b}$ の終点から $\vec{a}$ の終点へ向かう矢印になります。$\vec{b}+(\vec{a}-\vec{b})=\vec{a}$ なので、和の定義どおり $\vec{b}$ の終点から $\vec{a}-\vec{b}$ をつなぐと $\vec{a}$ の終点に着くからです。
+差 $\vec{a}-\vec{b}$ は $\vec{a}+(-\vec{b})$ と定めます。
 
-これらの演算は、数の加法・乗法と同じ交換法則・結合法則・分配法則を満たします。
+和と実数倍について、次の計算法則が成り立ちます。いずれも矢印を描くと確かめられます。
+
+$$
+\begin{aligned}
+&\vec{a}+\vec{b}=\vec{b}+\vec{a}, \quad (\vec{a}+\vec{b})+\vec{c}=\vec{a}+(\vec{b}+\vec{c}), \quad \vec{a}+\vec{0}=\vec{a}, \quad \vec{a}+(-\vec{a})=\vec{0} \\
+&k(l\vec{a})=(kl)\vec{a}, \quad (k+l)\vec{a}=k\vec{a}+l\vec{a}, \quad k(\vec{a}+\vec{b})=k\vec{a}+k\vec{b}
+\end{aligned}
+$$
 
 ![ベクトルaとbを矢印でつなぎ、和a+bが始点から終点への矢印になることを示す図](vectors/images/vector-addition.svg)
 
@@ -45,7 +52,7 @@ $2$ つのベクトル $\vec{a}$、$\vec{b}$ について、$\vec{a}$ の終点�
 
 平面上に基準の点（原点）$O$ を固定します。一般に $\overrightarrow{PQ}$ は $P$ を始点、$Q$ を終点とするベクトルを表します。任意の点 $A$ の位置は、$O$ を始点とするベクトル $\vec{a}=\overrightarrow{OA}$（**位置ベクトル**）でただ $1$ 通りに表せます。
 
-$2$ 点 $A$、$B$ の位置ベクトルを $\vec{a}=\overrightarrow{OA}$、$\vec{b}=\overrightarrow{OB}$ とします。和の定義から $\overrightarrow{OA}+\overrightarrow{AB}=\overrightarrow{OB}$ なので、$\overrightarrow{AB}=\overrightarrow{OB}-\overrightarrow{OA}=\vec{b}-\vec{a}$ です。
+$2$ 点 $A$、$B$ の位置ベクトルを $\vec{a}=\overrightarrow{OA}$、$\vec{b}=\overrightarrow{OB}$ とします。和の定義から $\overrightarrow{OA}+\overrightarrow{AB}=\overrightarrow{OB}$ なので、$\overrightarrow{AB}=\overrightarrow{OB}-\overrightarrow{OA}=\vec{b}-\vec{a}$ です。つまり、始点 $O$ をそろえた $2$ つのベクトルの差 $\vec{b}-\vec{a}$ は、$\vec{a}$ の終点 $A$ から $\vec{b}$ の終点 $B$ へ向かう矢印です。
 
 座標平面では原点を $O$ にとります。ベクトルの成分とは、矢印の始点から終点までの $x$ 方向の移動量と $y$ 方向の移動量の組のことです。$\overrightarrow{OA}$ は原点から点 $A(x_1,y_1)$ への移動なので、位置ベクトル $\vec{a}$ の成分は $A$ の座標 $(x_1,y_1)$ と一致します。
 
@@ -57,7 +64,7 @@ $$(a_1,a_2)+(b_1,b_2)=(a_1+b_1,\ a_2+b_2), \quad k(a_1,a_2)=(ka_1,\ ka_2)$$
 
 ---
 
-## 内積
+## 内積の定義と成分表示
 
 $\vec{a}\neq\vec{0}$、$\vec{b}\neq\vec{0}$ のとき、$\vec{a}$ と $\vec{b}$ の始点をそろえてできる角 $\theta$（$0°\leq\theta\leq180°$）を、$\vec{a}$ と $\vec{b}$ のなす角といいます。このなす角 $\theta$ を使って、**内積**を次のように定めます。
 
@@ -87,9 +94,16 @@ $$
 $2$ つの式は $|\vec{a}|^2+|\vec{b}|^2$ が共通です。残りの部分を比べて $-2$ で割ると $|\vec{a}||\vec{b}|\cos\theta=a_1b_1+a_2b_2$、つまり $\vec{a}\cdot\vec{b}=a_1b_1+a_2b_2$ が得られます。
 
 > [!NOTE]
-> $O$、$A$、$B$ が三角形をつくらないのは、$\vec{a}=\vec{0}$ または $\vec{b}=\vec{0}$ のときか、$\vec{a}\neq\vec{0}$ で $\vec{b}=k\vec{a}$（$k\neq0$）と書けるときです。$\vec{a}$ か $\vec{b}$ が $\vec{0}$ のときは、両辺とも $0$ です。$\vec{b}=k\vec{a}$ のときは $\theta$ が $0°$（$k>0$）か $180°$（$k<0$）なので $\vec{a}\cdot\vec{b}=k|\vec{a}|^2$ となります。これは、$\vec{b}=(ka_1,ka_2)$ から計算した $a_1b_1+a_2b_2=k(a_1^2+a_2^2)$ と一致します。
+> 上の導出は、$O$、$A$、$B$ が三角形をつくる場合のものです。三角形をつくらないのは、$\vec{a}=\vec{0}$ または $\vec{b}=\vec{0}$ のときか、$3$ 点が一直線上に並ぶときです。$\vec{a}\neq\vec{0}$、$\vec{b}\neq\vec{0}$ で $B$ が直線 $OA$ 上にあるとき、$\overrightarrow{OB}$ は $\overrightarrow{OA}$ と同じ向きか逆向きで、長さだけが違います。そのため、実数倍の定義から $\vec{b}=k\vec{a}$（$k\neq0$）と書けます。
+>
+> - $\vec{a}$ か $\vec{b}$ が $\vec{0}$ のときは、$\vec{a}\cdot\vec{b}$ も $a_1b_1+a_2b_2$ も $0$ です。
+> - $\vec{b}=k\vec{a}$ のときは $\theta$ が $0°$（$k>0$）か $180°$（$k<0$）なので $\vec{a}\cdot\vec{b}=k|\vec{a}|^2$ となります。これは、$\vec{b}=(ka_1,ka_2)$ から計算した $a_1b_1+a_2b_2=k(a_1^2+a_2^2)$ と一致します。
 
-内積の基本性質：
+---
+
+## 内積の性質と垂直条件
+
+内積には次の性質があります。
 
 $$\vec{a}\cdot\vec{a}=|\vec{a}|^2, \quad \vec{a}\cdot\vec{b}=\vec{b}\cdot\vec{a}, \quad (k\vec{a})\cdot\vec{b}=k(\vec{a}\cdot\vec{b}), \quad \vec{a}\cdot(\vec{b}+\vec{c})=\vec{a}\cdot\vec{b}+\vec{a}\cdot\vec{c}$$
 
@@ -133,7 +147,11 @@ $$\vec{a}\perp\vec{b}\iff\vec{a}\cdot\vec{b}=0$$
 
 内積を使うと、垂直に関わる図形の性質も証明できます。例えば「ひし形の対角線は垂直に交わる」ことを示します。
 
-ひし形 $OACB$ で、$\vec{a}=\overrightarrow{OA}$、$\vec{b}=\overrightarrow{OB}$ とします。$O$、$A$、$B$ は四角形の頂点なので、$\vec{a}$ と $\vec{b}$ は平行ではありません。隣り合う辺の長さが等しいので $|\vec{a}|=|\vec{b}|$ です。ひし形は平行四辺形なので $\overrightarrow{AC}=\overrightarrow{OB}=\vec{b}$ であり、$2$ 本の対角線は $\overrightarrow{OC}=\vec{a}+\vec{b}$、$\overrightarrow{BA}=\vec{a}-\vec{b}$ と表せます。これらの内積を計算すると $(\vec{a}+\vec{b})\cdot(\vec{a}-\vec{b})=|\vec{a}|^2-|\vec{b}|^2=0$ となり、対角線が垂直に交わることが確かめられます。$\square$
+ひし形 $OACB$ で、$\vec{a}=\overrightarrow{OA}$、$\vec{b}=\overrightarrow{OB}$ とします。四角形の $4$ 頂点は互いに異なり、$O$、$A$、$B$ は一直線上にありません。隣り合う辺の長さが等しいので $|\vec{a}|=|\vec{b}|$ です。ひし形は平行四辺形なので $\overrightarrow{AC}=\overrightarrow{OB}=\vec{b}$ であり、$2$ 本の対角線は $\overrightarrow{OC}=\vec{a}+\vec{b}$、$\overrightarrow{BA}=\vec{a}-\vec{b}$ と表せます。
+
+対角線の両端の $O$ と $C$、$B$ と $A$ はそれぞれ異なる点なので、$\vec{a}+\vec{b}\neq\vec{0}$、$\vec{a}-\vec{b}\neq\vec{0}$ です。そのため、$\vec{0}$ でないベクトルについての垂直条件（内積が $0$ なら垂直）を使えます。
+
+$(\vec{a}+\vec{b})\cdot(\vec{a}-\vec{b})=|\vec{a}|^2-|\vec{b}|^2=0$ なので、対角線は垂直に交わります。$\square$
 
 同様に、内積を使うと「三角形の $3$ 本の垂線は $1$ 点で交わる」ことも示せます。
 
