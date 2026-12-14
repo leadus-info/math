@@ -39,13 +39,15 @@ $$\vec{a} = (a_1, a_2, a_3)$$
 
 $a_1$、$a_2$、$a_3$ を $\vec{a}$ の成分といいます。特に、点 $A(x_1,y_1,z_1)$ の位置ベクトルは $\overrightarrow{OA}=(x_1,y_1,z_1)$ で、その成分は $A$ の座標そのものです。
 
-和・差・実数倍は、成分ごとに計算する点も平面のときと同じです。
+和・差・実数倍は、次のように成分ごとに計算できます。
 
 $$\vec{a}+\vec{b} = (a_1+b_1,\ a_2+b_2,\ a_3+b_3)$$
 
 $$\vec{a}-\vec{b} = (a_1-b_1,\ a_2-b_2,\ a_3-b_3)$$
 
 $$k\vec{a} = (ka_1,\ ka_2,\ ka_3)$$
+
+和については、$\vec{a}$ の始点を原点 $O$ に置くと、終点は $A(a_1,a_2,a_3)$ です。この $A$ に $\vec{b}$ の始点を置くと、$\vec{b}$ の終点は $A$ から $x$ 軸・$y$ 軸・$z$ 軸の向きにそれぞれ $b_1$、$b_2$、$b_3$ だけ進んだ点になります。これが $\vec{a}+\vec{b}$ の終点なので、和の成分は $(a_1+b_1,\ a_2+b_2,\ a_3+b_3)$ です。実数倍 $k\vec{a}$ は、原点から各軸の向きに進む量がすべて $k$ 倍になるので、成分も $k$ 倍です。差は $\vec{a}-\vec{b}=\vec{a}+(-1)\vec{b}$ として求められます。
 
 大きさ $|\vec{a}|$ は、三平方の定理を $2$ 回使って求めます。$\vec{a}$ の始点を原点 $O$ に置いたときの終点を $P(a_1,a_2,a_3)$ とします。さらに、$Q(a_1,0,0)$、$H(a_1,a_2,0)$ をとります。
 
@@ -61,7 +63,7 @@ $$|\vec{a}|=OP=\sqrt{OH^2+a_3^2}=\sqrt{a_1^2+a_2^2+a_3^2}$$
 
 $$\overrightarrow{AB}=(x_2-x_1,\ y_2-y_1,\ z_2-z_1)$$
 
-これを大きさの公式 $|\vec{a}|=\sqrt{a_1^2+a_2^2+a_3^2}$ に当てはめると、$2$ 点 $A$、$B$ の間の距離は次の式で表せます。
+これを、上で導いた大きさの公式に当てはめると、$2$ 点 $A$、$B$ の間の距離は次の式で表せます。
 
 $$AB=|\overrightarrow{AB}|=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$$
 
@@ -71,7 +73,7 @@ $$AB=|\overrightarrow{AB}|=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$$
 
 ## 空間ベクトルの内積
 
-$2$ つの空間ベクトル $\vec{a}$、$\vec{b}$ の始点をそろえたときのなす角を $\theta$ とします。内積は、平面と同じく次のように定めます。
+$2$ つの空間ベクトル $\vec{a}$、$\vec{b}$ の始点をそろえたときのなす角を $\theta$（$0°\le\theta\le180°$）とします。内積は、平面と同じく次のように定めます。
 
 $$\vec{a}\cdot\vec{b}=|\vec{a}||\vec{b}|\cos\theta$$
 
@@ -99,23 +101,31 @@ $2$ つの式を比べると、$|\vec{a}||\vec{b}|\cos\theta=a_1b_1+a_2b_2+a_3b_
 
 三角形ができない場合も、等式は成り立ちます。$\vec{a}$ か $\vec{b}$ が $\vec{0}$ のときは、両辺とも $0$ です。$\vec{a}\neq\vec{0}$ で $\vec{b}$ が $\vec{a}$ に平行なときは、$\vec{b}=k\vec{a}$ と書けます。$\theta$ は $k>0$ なら $0°$、$k<0$ なら $180°$ なので、左辺は $|\vec{a}|\cdot|k||\vec{a}|\cos\theta=k|\vec{a}|^2$ です。右辺も $k(a_1^2+a_2^2+a_3^2)=k|\vec{a}|^2$ となり、一致します。
 
-$\vec{a}\neq\vec{0}$、$\vec{b}\neq\vec{0}$ のとき、$\vec{a}\cdot\vec{b}=0$ は $\cos\theta=0$、つまり $\theta=90°$ と同じです。したがって、$\vec{a}\cdot\vec{b}=0 \iff \vec{a}\perp\vec{b}$ が成り立ちます。
-
-まず成分を使った具体例で、内積による垂直性の判定を確認してみましょう。$\vec{u}=(1,2,-1)$、$\vec{v}=(3,-1,1)$ とすると、内積は $\vec{u}\cdot\vec{v}=1\times3+2\times(-1)+(-1)\times1=3-2-1=0$ となるので、$\vec{u}\perp\vec{v}$ であることが分かります。
-
-例題では、内積の分配法則を使います。空間ベクトルでも、成分を代入して展開すれば、平面のときと同じように確かめられます。
+内積の分配法則も、空間ベクトルで成り立ちます。成分を代入して展開すれば、平面のときと同じように確かめられます。
 
 $$\vec{a}\cdot(\vec{b}+\vec{c})=a_1(b_1+c_1)+a_2(b_2+c_2)+a_3(b_3+c_3)=\vec{a}\cdot\vec{b}+\vec{a}\cdot\vec{c}$$
 
 同じように展開すると、$\vec{a}\cdot(\vec{b}-\vec{c})=\vec{a}\cdot\vec{b}-\vec{a}\cdot\vec{c}$ も成り立ちます。
 
-では次に、成分（座標）を使わずに、ベクトルの性質だけから同様の垂直性を示せることを見てみましょう。
+$\vec{a}\neq\vec{0}$、$\vec{b}\neq\vec{0}$ のとき、$\vec{a}\cdot\vec{b}=0$ は $\cos\theta=0$、つまり $\theta=90°$ と同じです。したがって、$\vec{a}\cdot\vec{b}=0 \iff \vec{a}\perp\vec{b}$ が成り立ちます。
 
-**例題**：正四面体 $OABC$（すべての辺の長さが等しい四面体）で、辺 $OA$ と辺 $BC$ が垂直であることを示す。$\overrightarrow{OA}=\vec{a}$、$\overrightarrow{OB}=\vec{b}$、$\overrightarrow{OC}=\vec{c}$（$|\vec{a}|=|\vec{b}|=|\vec{c}|=1$）とします。
+まず成分を使った具体例で、内積による垂直性の判定を確認してみましょう。$\vec{u}=(1,2,-1)$、$\vec{v}=(3,-1,1)$ とすると、内積は $\vec{u}\cdot\vec{v}=1\times3+2\times(-1)+(-1)\times1=3-2-1=0$ となるので、$\vec{u}\perp\vec{v}$ であることが分かります。
 
-辺 $OA$ と辺 $BC$ はねじれの位置にあり、交わりません。[空間図形の性質](solid-geometry.md)で見たように、ねじれの位置にある $2$ 直線のなす角は、一方の直線上の点を通り、もう一方に平行な直線を引いて測ります。この角が $90°$ のとき、$2$ 直線は垂直です。この角は $\overrightarrow{OA}$ と $\overrightarrow{BC}$ のなす角と等しいので、$\overrightarrow{OA}\cdot\overrightarrow{BC}=0$ を示せば $OA\perp BC$ がいえます。
+内積の $2$ つの式を組み合わせると、なす角も求められます。$\vec{p}=(1,0,1)$、$\vec{q}=(1,1,0)$ のとき、$\vec{p}\cdot\vec{q}=1$、$|\vec{p}|=|\vec{q}|=\sqrt2$ です。したがって $\cos\theta=\dfrac{\vec{p}\cdot\vec{q}}{|\vec{p}||\vec{q}|}=\dfrac12$ なので、$\theta=60°$ です。
 
-![正四面体OABCの見取り図。辺OAは手前の辺で太い実線、辺BCは奥に隠れる辺で太い破線で示す。図の上ではOAとBCが重なって見えるが、BCはOAの奥を通り、2辺は交わらないねじれの位置にある。この2辺が垂直であること(OA ⊥ BC)を表す](space-vectors/images/tetrahedron-perpendicular-edges.svg)
+---
+
+## 図形の性質への応用
+
+ここでは、成分（座標）を使わずに、ベクトルの性質だけから図形の辺どうしの垂直を示します。
+
+**例題**：正四面体 $OABC$（すべての辺の長さが等しい四面体）で、辺 $OA$ と辺 $BC$ が垂直であることを示す。$\overrightarrow{OA}=\vec{a}$、$\overrightarrow{OB}=\vec{b}$、$\overrightarrow{OC}=\vec{c}$（$|\vec{a}|=|\vec{b}|=|\vec{c}|=1$）とします。辺の長さが $l$ のときは、以下に出てくる内積がすべて $l^2$ 倍になるだけなので、辺の長さを $1$ としても結論は変わりません。
+
+辺 $OA$ と辺 $BC$ はねじれの位置にあり、交わりません。[空間図形の性質](solid-geometry.md)で見たように、ねじれの位置にある $2$ 直線のなす角は、一方の直線上の点を通り、もう一方に平行な直線を引いて測ります。$O$ を始点として $\overrightarrow{BC}$ と等しいベクトル $\overrightarrow{OD}$ をとると、直線 $OD$ は $O$ を通り $BC$ に平行です。そのため、直線 $OA$ と直線 $BC$ のなす角が $90°$ であることは、$\overrightarrow{OA}$ と $\overrightarrow{OD}$、つまり $\overrightarrow{OA}$ と $\overrightarrow{BC}$ のなす角が $90°$ であることと同じです。したがって、$\overrightarrow{OA}\cdot\overrightarrow{BC}=0$ を示せば $OA\perp BC$ がいえます。
+
+![正四面体OABCの見取り図。辺OAは手前の辺で太い実線、辺BCは奥に隠れる辺で太い破線で示す。図の上ではOAとBCが1点で交差して見えるが、BCはOAの奥を通り、2辺は交わらないねじれの位置にある。見取り図のため図の上では直角に見えないが、空間ではOAとBCは垂直である(OA ⊥ BC)](space-vectors/images/tetrahedron-perpendicular-edges.svg)
+
+見取り図では角の大きさが実際とは違って見えるため、図の上の $OA$ と $BC$ は直角には見えません。
 
 正四面体はどの面も正三角形なので、例えば三角形$OAB$は正三角形で$\angle AOB=60°$です。したがって $\vec{a}\cdot\vec{b}=|\vec{a}||\vec{b}|\cos60°=1\times1\times\dfrac12=\dfrac12$ となります。
 

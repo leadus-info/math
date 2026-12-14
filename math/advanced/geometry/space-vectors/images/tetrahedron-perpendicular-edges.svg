@@ -1,4 +1,4 @@
-<svg viewBox="0 0 400 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="正四面体OABCの見取り図。辺OAは手前の辺で太い実線、辺BCは奥に隠れる辺で太い破線で示す。図の上ではOAとBCが重なって見えるが、BCはOAの奥を通り、2辺は交わらないねじれの位置にある。この2辺が垂直であること(OA ⊥ BC)を表す">
+<svg viewBox="0 0 400 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="正四面体OABCの見取り図。辺OAは手前の辺で太い実線、辺BCは奥に隠れる辺で太い破線で示す。図の上ではOAとBCが1点で交差して見えるが、BCはOAの奥を通り、2辺は交わらないねじれの位置にある。見取り図のため図の上では直角に見えないが、空間ではOAとBCは垂直である(OA ⊥ BC)">
   <line x1="240" y1="40" x2="55" y2="230" stroke="currentColor" stroke-width="1.5"/>
   <line x1="240" y1="40" x2="345" y2="180" stroke="currentColor" stroke-width="1.5"/>
   <line x1="150" y1="275" x2="55" y2="230" stroke="currentColor" stroke-width="1.5"/>
