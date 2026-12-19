@@ -79,9 +79,9 @@ $$\lim_{x\to0^+}\frac{|x|}{x}=1,\quad \lim_{x\to0^-}\frac{|x|}{x}=-1$$
 
 となります。右側極限と左側極限が一致しないため、$\displaystyle\lim_{x\to0}\dfrac{|x|}{x}$ は存在しません。
 
-$x$ を限りなく大きくするときの極限は $\displaystyle\lim_{x\to\infty}f(x)$、$x$ が負の値をとりながら絶対値が限りなく大きくなるときの極限は $\displaystyle\lim_{x\to-\infty}f(x)$ と書きます。たとえば $\displaystyle\lim_{x\to\infty}\frac1x=0$ です。
+$x$ を限りなく大きくするときの極限は $\displaystyle\lim_{x\to\infty}f(x)$ と書きます。$x$ が負の値をとりながら絶対値が限りなく大きくなるときの極限は $\displaystyle\lim_{x\to-\infty}f(x)$ と書きます。たとえば $\displaystyle\lim_{x\to\infty}\frac1x=0$、$\displaystyle\lim_{x\to-\infty}\frac1x=0$ です。
 
-関数も、数列と同じく正の無限大・負の無限大に発散することがあります。たとえば $x$ を $0$ より大きい側から $0$ に近づけると、$\dfrac1x$ は限りなく大きくなります。これを $\displaystyle\lim_{x\to0^+}\frac1x=\infty$ と書きます。ただし、発散する場合は収束していないので、極限は存在しません。$\dfrac1x$ は $0$ より小さい側から近づけると負の無限大に発散するので、どちらの側からも有限の値に近づかず、$\displaystyle\lim_{x\to0}\frac1x$ は存在しません。
+関数も、数列と同じく正の無限大・負の無限大に発散することがあります。たとえば $x$ を $0$ より大きい側から $0$ に近づけると、$\dfrac1x$ は限りなく大きくなります。これを $\displaystyle\lim_{x\to0^+}\frac1x=\infty$ と書きます。$=\infty$ は発散の仕方を表す書き方で、有限の値に近づくわけではないので、この場合も極限は存在しません。$0$ より小さい側から近づけると $\displaystyle\lim_{x\to0^-}\frac1x=-\infty$ です。どちらの側から近づけても有限の値に近づかないので、$\displaystyle\lim_{x\to0}\frac1x$ は存在しません。
 
 ---
 
@@ -159,6 +159,8 @@ $r$ が負なら $r^n$ の符号は交互に変わります。それでも、$r^
 $r=1$ なら $r^n$ は常に $1$ です。$r=-1$ なら $r^n$ は $-1$ と $1$ を繰り返します。$r<-1$ なら、$r^n$ は絶対値が限りなく大きくなりながら符号が交互に変わります。$r=-1$、$r<-1$ のどちらの場合も、$r^n$ は収束せず、正の無限大にも負の無限大にも発散しないので、振動します。
 
 $$\lim_{x \to 0} \frac{\sin x}{x} = 1 \quad \text{（ラジアン単位）}$$
+
+**例**：$\displaystyle\lim_{x\to0}\frac{\sin 2x}{x}$ を求める。$\dfrac{\sin 2x}{x}=2\cdot\dfrac{\sin 2x}{2x}$ と変形します。$x\to0$ のとき $2x\to0$ なので、公式の $x$ を $2x$ に置き換えると $\dfrac{\sin 2x}{2x}\to1$ です。定数倍の規則より、極限は $2\cdot1=2$ です。
 
 ---
 
