@@ -57,7 +57,7 @@ $$k\vec{a} = (ka_1,\ ka_2,\ ka_3)$$
 
 点 $O$、$Q$、$H$ はどれも $xy$ 平面上にあります。$OQ$ は $x$ 軸上にあり、$QH$ は $y$ 軸に平行なので、三角形 $OQH$ は $\angle OQH=90°$ の直角三角形です。辺の長さは $OQ=|a_1|$、$QH=|a_2|$ なので、三平方の定理より $OH^2=|a_1|^2+|a_2|^2$ です。$|a_1|^2=a_1^2$ なので、成分が負でも $OH^2=a_1^2+a_2^2$ となります。
 
-次に、線分 $HP$ は $z$ 軸に平行です。$z$ 軸は $x$ 軸と $y$ 軸の両方に垂直なので、[空間図形の性質](solid-geometry.md)の判定条件より、$xy$ 平面に垂直です。したがって $HP$ も $xy$ 平面に垂直で、$xy$ 平面上の直線 $OH$ と垂直です。三角形 $OHP$ は $\angle OHP=90°$ の直角三角形で、$HP=|a_3|$ なので、もう一度三平方の定理を使うと次の式が得られます。
+次に、線分 $HP$ は $z$ 軸に平行なので、$z$ 軸と同じく $x$ 軸・$y$ 軸のどちらとも垂直です。[空間図形の性質](solid-geometry.md)で見たように、平面上で交わる $2$ 直線の両方に垂直な直線は、その平面に垂直です。$x$ 軸と $y$ 軸は $xy$ 平面上で交わるので、$HP$ は $xy$ 平面に垂直です。平面に垂直な直線は、その平面上のすべての直線と垂直なので、$HP$ は $xy$ 平面上の直線 $OH$ と垂直です。三角形 $OHP$ は $\angle OHP=90°$ の直角三角形で、$HP=|a_3|$ なので、もう一度三平方の定理を使うと次の式が得られます。
 
 $$|\vec{a}|=OP=\sqrt{OH^2+a_3^2}=\sqrt{a_1^2+a_2^2+a_3^2}$$
 
@@ -125,7 +125,7 @@ $\vec{a}\neq\vec{0}$、$\vec{b}\neq\vec{0}$ のとき、$\vec{a}\cdot\vec{b}=0$ 
 
 **例題**：正四面体 $OABC$（すべての辺の長さが等しい四面体）で、辺 $OA$ と辺 $BC$ が垂直であることを示す。$\overrightarrow{OA}=\vec{a}$、$\overrightarrow{OB}=\vec{b}$、$\overrightarrow{OC}=\vec{c}$（$|\vec{a}|=|\vec{b}|=|\vec{c}|=1$）とします。辺の長さが $l$ のときは、以下に出てくる内積がすべて $l^2$ 倍になるだけなので、辺の長さを $1$ としても結論は変わりません。
 
-辺 $OA$ と辺 $BC$ はねじれの位置にあり、交わりません。[空間図形の性質](solid-geometry.md)で見たように、ねじれの位置にある $2$ 直線のなす角は、一方の直線上の点を通り、もう一方に平行な直線を引いて測ります。$O$ を始点として $\overrightarrow{BC}$ と等しいベクトル $\overrightarrow{OD}$ をとると、直線 $OD$ は $O$ を通り $BC$ に平行です。そのため、直線 $OA$ と直線 $BC$ のなす角が $90°$ であることは、$\overrightarrow{OA}$ と $\overrightarrow{OD}$、つまり $\overrightarrow{OA}$ と $\overrightarrow{BC}$ のなす角が $90°$ であることと同じです。したがって、$\overrightarrow{OA}\cdot\overrightarrow{BC}=0$ を示せば $OA\perp BC$ がいえます。
+辺 $OA$ と辺 $BC$ はねじれの位置にあり、交わりません。[空間図形の性質](solid-geometry.md)で見たように、ねじれの位置にある $2$ 直線のなす角は、一方の直線上の点を通り、もう一方に平行な直線を引いて測り、この角が $90°$ のとき $2$ 直線は垂直であるといいます。$O$ を始点として $\overrightarrow{BC}$ と等しいベクトル $\overrightarrow{OD}$ をとると、直線 $OD$ は $O$ を通り $BC$ に平行です。そのため、直線 $OA$ と直線 $BC$ のなす角が $90°$ であることは、$\overrightarrow{OA}$ と $\overrightarrow{OD}$、つまり $\overrightarrow{OA}$ と $\overrightarrow{BC}$ のなす角が $90°$ であることと同じです。したがって、$\overrightarrow{OA}\cdot\overrightarrow{BC}=0$ を示せば $OA\perp BC$ がいえます。
 
 ![正四面体OABCの見取り図。辺OAは手前の辺で太い実線、辺BCは奥に隠れる辺で太い破線で示す。図の上ではOAとBCが1点で交差して見えるが、BCはOAの奥を通り、2辺は交わらないねじれの位置にある。見取り図のため図の上では直角に見えないが、空間ではOAとBCは垂直である(OA ⊥ BC)](space-vectors/images/tetrahedron-perpendicular-edges.svg)
 
