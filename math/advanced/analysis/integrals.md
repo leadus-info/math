@@ -147,7 +147,7 @@ $$\int_a^b f(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)} f(u)\,du$$
 
 $$\int_0^{\sqrt{\pi/2}}2x\cos(x^2)\,dx=\int_0^{\pi/2}\cos u\,du=\left[\sin u\right]_0^{\pi/2}=1$$
 
-反対に、$x$ を別の変数 $t$ の関数 $x=g(t)$ とおくこともあります。定積分の置換の式 $\int_a^b f(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)} f(u)\,du$ で、変数 $x$ を $t$ に、$u$ を $x$ に、端点 $a$、$b$ を $\alpha$、$\beta$ に書き換えると
+反対に、$x$ を別の変数 $t$ の関数 $x=g(t)$ とおくこともあります。上の定積分の置換の式で、変数 $x$ を $t$ に、$u$ を $x$ に、端点 $a$、$b$ を $\alpha$、$\beta$ に書き換えると
 
 $$\int_\alpha^\beta f(g(t))g'(t)\,dt=\int_{g(\alpha)}^{g(\beta)} f(x)\,dx$$
 
