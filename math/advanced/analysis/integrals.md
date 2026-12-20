@@ -39,12 +39,6 @@ $$\int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{k=1}^n f(x_k)\,\Delta x$$
 
 $f(x)<0$ となる部分では、長方形の高さ $f(x_k)$ が負なので、その部分の面積は負の値として足し込まれます。たとえば $\int_0^{2\pi}\sin x\,dx=0$ となるのは、$x$ 軸より上の部分と下の部分の面積が等しく、打ち消し合うからです。面積そのものを求めたいときは、$\lvert f(x)\rvert$ を積分します。
 
-たとえば $\int_0^2x^2\,dx$ を、この定義から求めてみます。区間 $[0,2]$ を $n$ 等分すると $\Delta x=\frac2n$ で、代表点として各小区間の右端 $x_k=\frac{2k}{n}$ を選びます。[数列](sequences.md)で学んだ公式 $\sum_{k=1}^n k^2=\frac{n(n+1)(2n+1)}{6}$ を使うと、
-
-$$\sum_{k=1}^n\left(\frac{2k}{n}\right)^2\cdot\frac2n=\frac{8}{n^3}\sum_{k=1}^n k^2=\frac{8}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}=\frac43\left(1+\frac1n\right)\left(2+\frac1n\right)$$
-
-です。$n\to\infty$ のとき $\frac1n\to0$ なので、この和は $\frac43\cdot1\cdot2=\frac83$ に近づきます。したがって $\int_0^2x^2\,dx=\frac83$ です。
-
 定積分には、長方形の和から分かる次の性質があります。区間 $[a,b]$ の長方形と $[b,c]$ の長方形を並べると $[a,c]$ の長方形になるので、$a<b<c$ のとき
 
 $$\int_a^c f(x)\,dx=\int_a^b f(x)\,dx+\int_b^c f(x)\,dx$$
@@ -118,8 +112,6 @@ $$\int_a^b f(x)\,dx = F(b) - F(a)\quad\text{（$f$ は連続、$F'(x)=f(x)$）}$
 右辺の $F(b)-F(a)$ を $\left[F(x)\right]_a^b$ と書きます。定積分の計算が、原始関数に端点を代入して差をとる操作に変わります。定積分が原始関数を使って計算できることが、原始関数全体を表す不定積分にも同じ記号 $\int$ を使う理由です。
 
 **例**：$\displaystyle\int_0^2 x^2\,dx=\left[\frac{x^3}{3}\right]_0^2=\frac{2^3}{3}-\frac{0^3}{3}=\frac83$
-
-定積分の定義の節で長方形の和の極限から求めた値と一致します。
 
 ---
 
