@@ -172,7 +172,7 @@ $n\mathbb{Z}$ は $0 = n \cdot 0$ を含みます。$n\mathbb{Z}$ は足し算�
 
 > 正規でない部分群の例を見ます。集合 $\{1,2,3\}$ から自分自身への全単射全体を $G$ とし、演算を写像の合成とします（$\sigma\tau$ は各 $x$ を $\sigma(\tau(x))$ に移す写像）。何も動かさない写像が単位元、対応を逆にたどる写像が逆元となり、$G$ は群です。\
 > $1$ と $2$ を入れ替える写像を $\sigma$、$2$ と $3$ を入れ替える写像を $\tau$ とします。$\sigma\sigma = e$ なので、部分群の判定より $H = \{e, \sigma\}$ は部分群です。また $\tau\tau = e$ なので $\tau^{-1} = \tau$ です。\
-> 上の証明で $g=\tau$、$h=\sigma$ とします。$\tau H$ の代表元として $\tau$ と $\tau\sigma$ のどちらも使えます。$(\tau H)(\tau H)$ を代表元 $\tau$、$\tau$ で計算すると $(\tau\tau)H = H$ です。代表元 $\tau\sigma$、$\tau$ で計算すると $(\tau\sigma\tau)H$ です。\
+> $\sigma \in H$ より $\tau\sigma \in \tau H$ なので、$\tau H$ の代表元として $\tau$ と $\tau\sigma$ のどちらも使えます。$(\tau H)(\tau H)$ を代表元 $\tau$、$\tau$ で計算すると $(\tau\tau)H = H$ です。代表元 $\tau\sigma$、$\tau$ で計算すると $(\tau\sigma\tau)H$ です。\
 > $\tau\sigma\tau$ は $1$ を $\tau(\sigma(\tau(1))) = \tau(\sigma(1)) = \tau(2) = 3$ に移します。$e$ も $\sigma$ も $1$ を $3$ に移さないので、$\tau\sigma\tau \notin H$ です。$\tau\sigma\tau \in (\tau\sigma\tau)H$ なので、$(\tau\sigma\tau)H \neq H$ です。同じ剰余類どうしの積が、代表元によって変わりました。
 
 **参考文献**：Gallian, J. A. (2017). *Contemporary Abstract Algebra* (9th ed.). Cengage Learning.
