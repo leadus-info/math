@@ -63,7 +63,7 @@ $$
 
 (c) (a)より $e_G \in \ker\varphi$。$k_1, k_2 \in \ker\varphi$ ならば $\varphi(k_1 k_2) = \varphi(k_1)\varphi(k_2) = e_H$ なので演算で閉じ、$k \in \ker\varphi$ ならば(b)より $\varphi(k^{-1}) = \varphi(k)^{-1} = e_H$ なので逆元も含みます。部分群の判定法より、$\ker\varphi$ は $G$ の部分群です。
 
-次に正規性を示します。前提記事「群」の定義では、正規部分群は任意の $g \in G$ について $gHg^{-1} = H$ を満たす部分群です。そこで、任意の $g \in G$ について $g(\ker\varphi)g^{-1} \subseteq \ker\varphi$ と $\ker\varphi \subseteq g(\ker\varphi)g^{-1}$ の両方を示します。
+次に正規性を示します。前提記事「群」の定義では、$G$ の部分群 $N$ が任意の $g \in G$ について $gNg^{-1} = N$ を満たすとき、$N$ を $G$ の正規部分群といいます。$N = \ker\varphi$ の場合にこの等式を確かめるため、任意の $g \in G$ について $g(\ker\varphi)g^{-1} \subseteq \ker\varphi$ と $\ker\varphi \subseteq g(\ker\varphi)g^{-1}$ の両方を示します。
 
 まず $g(\ker\varphi)g^{-1} \subseteq \ker\varphi$ を示します。任意の $g \in G$、$k \in \ker\varphi$ について、
 
@@ -101,7 +101,7 @@ $$
 
 > 例：$\{1,-1\}$ は掛け算について群をなします（単位元は $1$ で、各元の逆元は自分自身です）。写像 $\varphi:(\mathbb{Z},+)\to(\{1,-1\},\times)$ を $\varphi(k)=(-1)^k$ で定めます。
 >
-> $\mathbb{Z}$ の演算は足し算なので、準同型の条件は $\varphi(k+l)=\varphi(k)\varphi(l)$ です。これは $(-1)^{k+l}=(-1)^k(-1)^l$ から成り立ちます。
+> この $\varphi$ は、$(-1)^{k+l}=(-1)^k(-1)^l$ より $\varphi(k+l)=\varphi(k)\varphi(l)$ を満たすので、準同型です。
 >
 > 核は $(-1)^k=1$ となる整数 $k$ 全体、つまり偶数全体 $2\mathbb{Z}$ です。像は $\{1,-1\}$ 全体です。
 >
@@ -159,7 +159,7 @@ $m$ の整数倍は、$m$ または $-m$ を何回か足し合わせて得られ
 
 **命題**：巡回群 $G$ について、$G$ が位数 $n$ の有限群ならば $\mathbb{Z}/n\mathbb{Z} \cong G$ であり、$G$ が無限群ならば $\mathbb{Z} \cong G$ である。
 
-**証明**：$G = \langle g \rangle$ とし、写像 $\varphi: \mathbb{Z} \to G$ を $\varphi(k) = g^k$ で定めます。$\mathbb{Z}$ の演算は足し算なので、示すべき条件は $\varphi(k+l) = \varphi(k)\varphi(l)$ です。
+**証明**：$G = \langle g \rangle$ とし、写像 $\varphi: \mathbb{Z} \to G$ を $\varphi(k) = g^k$ で定めます。このとき、
 
 $$
 \varphi(k+l) = g^{k+l} = g^k g^l = \varphi(k)\varphi(l)
@@ -174,13 +174,10 @@ $\ker\varphi$ は補題(c)より $\mathbb{Z}$ の部分群です。したがっ�
 
 $m \geq 0$ なので、どちらか一方の場合が必ず起こります。$G$ が無限群なら、$m > 0$ の場合は $G$ が有限になるので起こらず、$m = 0$ の場合にあたるので $\mathbb{Z} \cong G$ です。$G$ が位数 $n$ の有限群なら、$m = 0$ の場合は $G$ が無限になるので起こりません。よって $m > 0$ の場合にあたり、$m = |G| = n$ なので $\mathbb{Z}/n\mathbb{Z} \cong G$ です。$\square$
 
-巡回群の分類は、準同型定理と $\mathbb{Z}$ の部分群の補題から従います。
-
-> [!NOTE]
-> $G = \langle g \rangle$ のとき、$g^k = e_G$ となる整数 $k$ 全体は $\ker\varphi = m\mathbb{Z}$ です。したがって、$G$ が無限群（$m = 0$）なら、$g^k = e_G$ となる正の整数 $k$ はありません。$G$ が位数 $n$ の有限群（$m = n$）なら、$g^k = e_G$ となる最小の正の整数 $k$ は $n$ です。
+逆に、$\mathbb{Z}$ は $1$ を何回か足すか引くかしてすべての整数が得られるので $\mathbb{Z}=\langle 1\rangle$ であり、$\mathbb{Z}/n\mathbb{Z}$ も同様に $\langle [1]\rangle$ なので、どちらも巡回群です。同型写像は全単射なので、同型な群どうしの要素数は等しく、位数の異なる $\mathbb{Z}/n\mathbb{Z}$ どうしや、無限群 $\mathbb{Z}$ と有限群 $\mathbb{Z}/n\mathbb{Z}$ は同型ではありません。したがって、巡回群は同型を除いて位数だけで決まります。
 
 > [!IMPORTANT]
-> 巡回群 $G = \langle g \rangle$ は、準同型 $k \mapsto g^k$ の核 $m\mathbb{Z}$ によって決まり、$m = 0$ なら $\mathbb{Z}$ と、$m > 0$ なら $\mathbb{Z}/m\mathbb{Z}$ と同型です。
+> 巡回群は同型を除いて位数だけで決まります。位数 $n$ の有限巡回群は $\mathbb{Z}/n\mathbb{Z}$ と、無限巡回群は $\mathbb{Z}$ と同型です。
 
 **参考文献**（準同型定理・巡回群の分類）：Lang, S. (2002). *Algebra* (3rd ed.). Springer.
 
