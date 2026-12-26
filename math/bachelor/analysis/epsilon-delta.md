@@ -55,7 +55,8 @@ $$\forall \varepsilon > 0,\ \exists \delta > 0 \text{ s.t. } \forall x\in D,\ \b
 
 どちらの場合も、点 $a$ についての仮定は、置き換えた条件を満たす $x\in D$ がどんな $\delta>0$ に対しても存在すること、と読み替えます。
 
-$\displaystyle\lim_{x\to\infty}f(x)=L$ は、$\exists\delta>0$ を $\exists M$ に、条件 $0<|x-a|<\delta$ を $x>M$ に置き換えて定義します。$\displaystyle\lim_{x\to a}f(x)=\infty$ は、$\forall\varepsilon>0$ を $\forall M$ に、$|f(x)-L|<\varepsilon$ を $f(x)>M$ に置き換えて定義します。$-\infty$ の場合は、$M$ との不等号の向きを逆にします。
+- $\displaystyle\lim_{x\to\infty}f(x)=L$：$\forall\varepsilon>0,\ \exists M\ \text{s.t.}\ \forall x\in D,\ \bigl(x>M\Rightarrow|f(x)-L|<\varepsilon\bigr)$。点 $a$ の仮定の代わりに、どんな $M$ に対しても $x>M$ を満たす $x\in D$ があることを仮定する。$x\to-\infty$ では、定義式と仮定の $x>M$ をどちらも $x<M$ に置き換える。
+- $\displaystyle\lim_{x\to a}f(x)=\infty$：$\forall M,\ \exists\delta>0\ \text{s.t.}\ \forall x\in D,\ \bigl(0<|x-a|<\delta\Rightarrow f(x)>M\bigr)$。点 $a$ の仮定は、もとの定義と同じものを使う。$-\infty$ への発散は、$f(x)>M$ を $f(x)<M$ に置き換えたもの。
 
 > [!IMPORTANT]
 > 先に $\varepsilon$ が与えられ、$\delta$ はその $\varepsilon$ に応じて選んでよい。極限は $x=a$ での値によらない。
@@ -128,7 +129,7 @@ $$\left|\frac{1}{n}-0\right| = \frac{1}{n} < \frac{1}{N} < \varepsilon$$
 
 ## 各点収束と一様収束
 
-集合 $E\subset\mathbb{R}$ 上の関数 $f_1,f_2,f_3,\dots$ の並びを**関数列**といい、$\{f_n\}$ と書きます。関数列が近づいていく先も、$E$ 上の関数 $f:E\to\mathbb{R}$ とします。関数列の収束には、次の $2$ 種類があります。
+実数の部分集合 $E$ 上の関数 $f_1,f_2,f_3,\dots$ の並びを**関数列**といい、$\{f_n\}$ と書きます。関数列が近づいていく先も、$E$ 上の関数 $f:E\to\mathbb{R}$ とします。関数列の収束には、次の $2$ 種類があります。
 
 $$\text{各点収束：}\quad \forall x\in E,\ \forall \varepsilon>0,\ \exists N\in\mathbb{N}\ \text{s.t.}\ \forall n\in\mathbb{N},\ \bigl(n>N\Rightarrow |f_n(x)-f(x)|<\varepsilon\bigr)$$
 
@@ -150,9 +151,7 @@ $$f(x)=\begin{cases}0 & (0\le x<1)\\ 1 & (x=1)\end{cases}$$
 
 $$|f_n(x_n)-f(x_n)|=x_n^{\,n}=\frac{1}{2}$$
 
-です。よって $\displaystyle\sup_{x\in[0,1]}|f_n(x)-f(x)|\ge\frac{1}{2}$ がすべての $n$ で成り立ち、$0$ に収束しません。したがって $\{f_n\}$ は $[0,1]$ 上で一様収束しません。量化子の言葉でいえば、$x$ を $1$ に近づけるほど必要な $N$ が大きくなり、すべての $x$ に通用する $1$ つの $N$ はとれません。
-
-この例では、各 $f_n$ は連続ですが、極限 $f$ は $x=1$ で不連続です。この現象と一様収束との関係は、次の節「一様収束が保証すること」で扱います。
+です。よって $\displaystyle\sup_{x\in[0,1]}|f_n(x)-f(x)|\ge\frac{1}{2}$ がすべての $n$ で成り立ち、$0$ に収束しません。したがって $\{f_n\}$ は $[0,1]$ 上で一様収束しません。
 
 > [!IMPORTANT]
 > 各点収束と一様収束の違いは $\forall x$ と $\exists N$ の順序にある。一様収束では、$1$ つの $N$ がすべての $x$ で通用する必要がある。
@@ -161,7 +160,7 @@ $$|f_n(x_n)-f(x_n)|=x_n^{\,n}=\frac{1}{2}$$
 
 ## 一様収束が保証すること
 
-一様収束のもとでは、各点収束では失われる連続性が保たれます。この節では、ここまでと同じく $\{f_n\}$ を関数列、$f$ をその極限とします。定理は区間 $I$ 上で述べます。区間の各点 $a$ では、$a$ のいくらでも近くに区間の点があるので、関数の極限の定義の仮定が満たされます。
+各点収束では失われることがある連続性が、一様収束のもとでは保たれます。この節では、ここまでと同じく $\{f_n\}$ を関数列、$f$ をその極限とします。定理は区間 $I$ 上で述べます。区間の各点 $a$ では、$a$ のいくらでも近くに区間の点があるので、関数の極限の定義の仮定が満たされます。
 
 **定理（連続性の保存）**：区間 $I$ 上の連続関数の列 $\{f_n\}$ が $I$ 上で $f$ に一様収束するならば、$f$ は $I$ 上で連続である。
 
@@ -179,6 +178,8 @@ $$
 が成り立つ。よって $\displaystyle\lim_{x\to a}f(x)=f(a)$ である。$\square$
 
 節「各点収束と一様収束」の例 $f_n(x)=x^n$ では、各 $f_n$ が連続なのに、極限 $f$ は $x=1$ で不連続でした。この定理の対偶により、この収束は一様ではあり得ません。各点収束だけでは連続性は保たれないのです。これが、節「「近づく」を数式にする」で立てた問いへの答えです。
+
+ただし、定理の逆は成り立ちません。たとえば $[0,1)$ 上の $f_n(x)=x^n$ は連続関数 $0$ に各点収束しますが、節「各点収束と一様収束」と同じ $x_n=(1/2)^{1/n}$ で誤差がちょうど $1/2$ になるので、一様収束しません。
 
 **参考文献**：Rudin, W. (1976). *Principles of Mathematical Analysis* (3rd ed.). McGraw-Hill.（第7章。連続性の保存は Theorem 7.12）
 
