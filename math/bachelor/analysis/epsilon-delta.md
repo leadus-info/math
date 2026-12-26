@@ -50,9 +50,12 @@ $$\forall \varepsilon > 0,\ \exists \delta > 0 \text{ s.t. } \forall x\in D,\ \b
 
 定義式の一部を置き換えると、関連する極限も同じ形で定義できます。片側極限は、続く「微分の厳密な定義」でも使います。
 
-- 右側極限 $\displaystyle\lim_{x\to a^+}f(x)=L$：条件 $0<|x-a|<\delta$ を $0<x-a<\delta$ に置き換えたもの。左側極限 $\displaystyle\lim_{x\to a^-}f(x)=L$ は $0<a-x<\delta$ に置き換えたもの。点 $a$ の仮定も、「$a$ の右側（左側）のいくらでも近くに $D$ の点がある」と読み替える。
-- $\displaystyle\lim_{x\to\infty}f(x)=L$：$\forall\varepsilon>0,\ \exists M\ \text{s.t.}\ \forall x\in D,\ \bigl(x>M\Rightarrow|f(x)-L|<\varepsilon\bigr)$。$x\to-\infty$ は $x>M$ を $x<M$ に置き換えたもの。点 $a$ の仮定の代わりに、「どんな $M$ に対しても $x>M$（$x\to-\infty$ では $x<M$）を満たす $x\in D$ がある」ことを仮定する。
-- $\displaystyle\lim_{x\to a}f(x)=\infty$：$\forall M,\ \exists\delta>0\ \text{s.t.}\ \forall x\in D,\ \bigl(0<|x-a|<\delta\Rightarrow f(x)>M\bigr)$。$-\infty$ への発散は $f(x)>M$ を $f(x)<M$ に置き換えたもの。
+- 右側極限 $\displaystyle\lim_{x\to a^+}f(x)=L$：条件 $0<|x-a|<\delta$ を $0<x-a<\delta$ に置き換えたもの。
+- 左側極限 $\displaystyle\lim_{x\to a^-}f(x)=L$：条件 $0<|x-a|<\delta$ を $0<a-x<\delta$ に置き換えたもの。
+
+どちらの場合も、点 $a$ についての仮定は、置き換えた条件を満たす $x\in D$ がどんな $\delta>0$ に対しても存在すること、と読み替えます。
+
+$\displaystyle\lim_{x\to\infty}f(x)=L$ は、$\exists\delta>0$ を $\exists M$ に、条件 $0<|x-a|<\delta$ を $x>M$ に置き換えて定義します。$\displaystyle\lim_{x\to a}f(x)=\infty$ は、$\forall\varepsilon>0$ を $\forall M$ に、$|f(x)-L|<\varepsilon$ を $f(x)>M$ に置き換えて定義します。$-\infty$ の場合は、$M$ との不等号の向きを逆にします。
 
 > [!IMPORTANT]
 > 先に $\varepsilon$ が与えられ、$\delta$ はその $\varepsilon$ に応じて選んでよい。極限は $x=a$ での値によらない。
@@ -118,8 +121,6 @@ $$\left|\frac{1}{n}-0\right| = \frac{1}{n} < \frac{1}{N} < \varepsilon$$
 
 が成り立つ。$\square$
 
-この証明では、条件を満たす $N$ が存在することを、アルキメデス性が保証しています。
-
 > [!IMPORTANT]
 > 数列の極限では、$\delta$ の代わりに番号 $N$ を答える。$N$ がとれることは、アルキメデス性などの実数の性質で保証する。
 
@@ -160,7 +161,7 @@ $$|f_n(x_n)-f(x_n)|=x_n^{\,n}=\frac{1}{2}$$
 
 ## 一様収束が保証すること
 
-一様収束のもとでは、各点収束では失われる性質が保たれます。この節では、ここまでと同じく $\{f_n\}$ を関数列、$f$ をその極限とします。定理は区間 $I$ 上で述べます。区間の各点 $a$ では、$a$ のいくらでも近くに区間の点があるので、関数の極限の定義の仮定が満たされます。
+一様収束のもとでは、各点収束では失われる連続性が保たれます。この節では、ここまでと同じく $\{f_n\}$ を関数列、$f$ をその極限とします。定理は区間 $I$ 上で述べます。区間の各点 $a$ では、$a$ のいくらでも近くに区間の点があるので、関数の極限の定義の仮定が満たされます。
 
 **定理（連続性の保存）**：区間 $I$ 上の連続関数の列 $\{f_n\}$ が $I$ 上で $f$ に一様収束するならば、$f$ は $I$ 上で連続である。
 
@@ -179,30 +180,10 @@ $$
 
 節「各点収束と一様収束」の例 $f_n(x)=x^n$ では、各 $f_n$ が連続なのに、極限 $f$ は $x=1$ で不連続でした。この定理の対偶により、この収束は一様ではあり得ません。各点収束だけでは連続性は保たれないのです。これが、節「「近づく」を数式にする」で立てた問いへの答えです。
 
-**定理（積分と極限の交換）**：有界閉区間 $[a,b]$ 上の連続関数の列 $\{f_n\}$ が $[a,b]$ 上で $f$ に一様収束するならば、
-
-$$\lim_{n\to\infty}\int_a^b f_n(x)\,dx=\int_a^b f(x)\,dx$$
-
-である。
-
-**証明**：仮定より、各 $f_n$ は連続なので $[a,b]$ 上で積分できる。定理（連続性の保存）より $f$ も連続なので、積分できる。このとき
-
-$$
-\begin{aligned}
-\left|\int_a^b f_n(x)\,dx-\int_a^b f(x)\,dx\right|
-&\le \int_a^b |f_n(x)-f(x)|\,dx \\
-&\le (b-a)\sup_{x\in[a,b]}|f_n(x)-f(x)|
-\end{aligned}
-$$
-
-が成り立つ。一様収束より右辺は $n\to\infty$ のとき $0$ に収束する。$\square$
-
-証明の最後の評価では、区間の長さ $b-a$ が有限であることを使っています。区間が有界でなければ、この評価は成り立ちません。
-
 **参考文献**：Rudin, W. (1976). *Principles of Mathematical Analysis* (3rd ed.). McGraw-Hill.（第7章。連続性の保存は Theorem 7.12）
 
 > [!IMPORTANT]
-> 一様収束なら、連続性が極限に受け継がれ、有界閉区間上で積分と極限を交換できる。各点収束だけでは連続性は保たれない。
+> 一様収束なら、各 $f_n$ の連続性が極限 $f$ に受け継がれる。各点収束だけでは連続性は保たれない。
 
 ---
 
