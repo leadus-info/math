@@ -99,11 +99,9 @@ $$2=|1-(-1)|\le|1-L|+|L-(-1)|=|1-L|+|-1-L|<1+1=2$$
 >
 > $$f(x)=\sum_{n=0}^{\infty}a^n\cos(b^n\pi x)\quad(0<a<1,\ b\text{ は奇数},\ ab>1+3\pi/2)$$
 >
-> がそうです。この関数はワイエルシュトラス関数と呼ばれます。
+> がそうです。この関数はワイエルシュトラス関数と呼ばれます。式に添えた条件は、ワイエルシュトラスが最初に示したときのものです。
 >
-> $|\cos(b^n\pi x)|\le 1$ より、$|a^n\cos(b^n\pi x)|\le a^n$ です。したがって、この級数と第 $N$ 項までの和との差の絶対値は、$x$ によらず $\sum_{n>N}a^n$ 以下です。$0<a<1$ より、これは $N\to\infty$ で $0$ に近づきます。よって級数は一様収束します。各項は連続関数であり、前提記事「極限の厳密な定義」で見たとおり一様収束のもとでは連続性が保たれるので、$f$ も連続です。
->
-> どの点でも微分可能でないことの証明は長くなるため、参考文献に譲ります。
+> 連続であることと、どの点でも微分可能でないことの証明は、参考文献に譲ります。
 >
 > **参考文献**：Weierstrass, K. (1895). Über continuirliche Functionen eines reellen Arguments, die für keinen Werth des letzteren einen bestimmten Differentialquotienten besitzen. In *Mathematische Werke*, Bd. 2, 71–74. Mayer & Müller.（$1872$ 年のベルリン科学アカデミーでの講演。一次資料）\
 > Hardy, G. H. (1916). Weierstrass's non-differentiable function. *Transactions of the American Mathematical Society*, 17(3), 301–325.（この余弦級数がどの点でも微分可能でないことを、より弱い条件 $ab\ge 1$ のもとで証明している）
@@ -193,6 +191,20 @@ $$A=\left(\frac{\partial f}{\partial x_1}(x)\ \cdots\ \frac{\partial f}{\partial
 
 としてただ $1$ つに定まります。
 
+「偏微分」の節の反例 $\dfrac{xy}{x^2+y^2}$ が全微分可能でないのは、原点で連続でないからでした。しかし、連続で、すべての偏微分が存在しても、全微分可能とは限りません。
+
+$f(0,0)=0$、$(x,y)\neq(0,0)$ のとき $f(x,y)=\dfrac{x^2y}{x^2+y^2}$ で定める関数を考えます。
+
+$\dfrac{x^2}{x^2+y^2}\le1$ なので $|f(x,y)|\le|y|\le\|(x,y)\|$ です。よって任意の $\varepsilon>0$ に $\delta=\varepsilon$ をとれば、$\|(x,y)\|<\delta$ で $|f(x,y)-f(0,0)|<\varepsilon$ となり、$f$ は原点で連続です。
+
+$t\neq0$ のとき $f(t,0)=0$、$f(0,t)=0$ なので、原点での偏微分はどちらも $0$ です。
+
+原点で全微分可能だとすると、偏微分が $A$ の成分になるという上の定理より $A=(0\ \ 0)$ で、$r(h)=f(h)$ です。$h=(t,t)$（$t\neq0$）とすると
+
+$$\frac{|r(h)|}{\|h\|}=\frac{|f(t,t)|}{\sqrt2\,|t|}=\frac{|t|/2}{\sqrt2\,|t|}=\frac{1}{2\sqrt2}$$
+
+です。$t\to0$ でも $0$ に近づかないので、$f$ は原点で全微分可能ではありません。
+
 > [!IMPORTANT]
 > 全微分可能ならば、$1$ 変数の微分可能性と同じく連続であり、近似に使う行列 $A$ は偏微分を並べたものとしてただ $1$ つに定まる。
 
@@ -243,9 +255,11 @@ $$\frac{|r(h)|}{\|h\|}\le\sum_{j=1}^n\left|\frac{\partial f}{\partial x_j}(q_j)-
 
 です。
 
-$q_j=p_{j-1}+c_je_j$ なので、$p_{j-1}+se_j-x$ の式で $s=c_j$ とすると $q_j-x=(h_1,\ldots,h_{j-1},c_j,0,\ldots,0)$ です。$|c_j|\le|h_j|$ なので $\|q_j-x\|\le\|h\|$ です。
+$p_{j-1}+se_j-x$ の式で $s=c_j$ とすると、$q_j-x=(h_1,\ldots,h_{j-1},c_j,0,\ldots,0)$ です。$|c_j|\le|h_j|$ なので、$\|q_j-x\|\le\|h\|$ です。
 
-任意の $\varepsilon>0$ をとります。偏微分 $\dfrac{\partial f}{\partial x_j}$ は $x$ で連続なので、ある $\delta_j>0$ があって、$\|q-x\|<\delta_j$ ならば $\left|\dfrac{\partial f}{\partial x_j}(q)-\dfrac{\partial f}{\partial x_j}(x)\right|<\dfrac{\varepsilon}{n}$ です。$\delta=\min\{\rho,\delta_1,\ldots,\delta_n\}$ とします。$0<\|h\|<\delta$ ならば $\|q_j-x\|\le\|h\|<\delta_j$ です。そのため、$\dfrac{|r(h)|}{\|h\|}$ を上から抑えた和 $\sum_{j=1}^n\left|\dfrac{\partial f}{\partial x_j}(q_j)-\dfrac{\partial f}{\partial x_j}(x)\right|$ は、$\dfrac{\varepsilon}{n}$ 未満の項 $n$ 個の和です。よってこの和は $\varepsilon$ より小さく、$\dfrac{|r(h)|}{\|h\|}<\varepsilon$ です。したがって $\dfrac{|r(h)|}{\|h\|}\to0$ であり、$f$ は $x$ で全微分可能です。$\blacksquare$
+任意の $\varepsilon>0$ をとります。各偏微分 $\dfrac{\partial f}{\partial x_j}$ は $x$ で連続なので、ある $\delta_j>0$ があって、$\|q-x\|<\delta_j$ ならば $\left|\dfrac{\partial f}{\partial x_j}(q)-\dfrac{\partial f}{\partial x_j}(x)\right|<\dfrac{\varepsilon}{n}$ です。
+
+$\delta=\min\{\rho,\delta_1,\ldots,\delta_n\}$ とします。$\rho$ を入れるのは、ここまでの式が $0<\|h\|<\rho$ のときに成り立つものだからです。$0<\|h\|<\delta$ ならば $\|q_j-x\|<\delta_j$ なので、$\dfrac{|r(h)|}{\|h\|}$ の評価の右辺の各項は $\dfrac{\varepsilon}{n}$ 未満です。よって $\dfrac{|r(h)|}{\|h\|}<\varepsilon$ となり、$f$ は $x$ で全微分可能です。$\blacksquare$
 
 > [!IMPORTANT]
 > 開集合上で偏微分がすべて存在して連続（$C^1$ 級）ならば、その各点で全微分可能である。
@@ -383,7 +397,7 @@ $$g(f(x,y)) = \bigl(x^2y+(x+y)^2,\ x^2y(x+y)\bigr) = (x^2y+x^2+2xy+y^2,\ x^3y+x^
 **参考文献**：Spivak, M. (1965). *Calculus on Manifolds*. W. A. Benjamin.（連鎖律（Theorem 2-2）、偏微分が連続なら全微分可能であること（Theorem 2-8））
 
 > [!TIP]
-> 全微分可能性の定義で使った近似 $Ah$ は、$h$ について線形です。つまり $A(h+h')=Ah+Ah'$、$A(ch)=c\,Ah$ を満たします。この定義は、ベクトルの長さ $\|h\|$ と、$h$ について線形な近似 $Ah$ を使って書かれています。そのため、長さが定められた無限次元の空間（例えば関数を要素とする空間）の間の写像にも、同じ形の定義を考えられます。ただし無限次元では、$h$ について線形でも連続とは限らないので、$A$ が連続であることを条件に加えます。こうして定めた微分を**フレシェ微分**といいます。有限次元では、$h$ について線形な写像は行列で表され、「全微分可能性」の節の行列による長さの評価から自動的に連続になります。そのため、ヤコビ行列による全微分可能性は、フレシェ微分の $\mathbb{R}^n$ から $\mathbb{R}^m$ への場合にあたります。\
+> 全微分可能性の定義は、ベクトルの長さ $\|h\|$ と、$h$ について線形な近似 $Ah$ だけを使って書かれています。ここで線形とは、$A(h+h')=Ah+Ah'$、$A(ch)=c\,Ah$ を満たすことです。そのため、長さが定められた無限次元の空間（例えば関数を要素とする空間）の間の写像にも、同じ形の定義を考えられます。これを**フレシェ微分**といいます。ただし無限次元では、$A$ が線形でも、$h\to0$ のとき $Ah\to0$ となるとは限らないので、これを $A$ の条件に加えます。有限次元では、行列による長さの評価 $\|Ah\|\le C_A\|h\|$ からこの条件は自動的に成り立ちます。そのため、ヤコビ行列による全微分可能性は、フレシェ微分の $\mathbb{R}^n$ から $\mathbb{R}^m$ への場合にあたります。\
 > **参考文献**：Dieudonné, J. (1960). *Foundations of Modern Analysis*. Academic Press.（第 $8$ 章）
 
 ---
