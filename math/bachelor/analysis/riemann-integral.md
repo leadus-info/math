@@ -76,11 +76,13 @@ $$U(f,P) = \sum_{k=1}^n M_k (x_k-x_{k-1}), \quad L(f,P) = \sum_{k=1}^n m_k (x_k-
 
 **証明**：小区間 $[x_{k-1},x_k]$ を $2$ つに分けると、各部分での $f$ の上限は、元の小区間での上限 $M_k$ 以下です。$2$ つの部分の幅の合計は元の幅に等しいので、この小区間の分の $U$ は増えません。同様に、各部分での下限は $m_k$ 以上なので、$L$ は減りません。点を $1$ つずつ加えていけばよいので、補題が成り立ちます。$\square$
 
+$\inf_P U(f,P)$ は、$[a,b]$ のすべての分割にわたる $U(f,P)$ の下限です。$\sup_P L(f,P)$ は、すべての分割にわたる $L(f,P)$ の上限です。$\inf$ や $\sup$ の下の文字は、動かす分割を表すだけです。$\inf_Q U(f,Q)$ と書いても同じ値です。
+
 任意の $2$ つの分割 $P$、$Q$ について、両方の点を合わせた分割を $P\cup Q$ と書きます。$P\cup Q$ は $P$ にも $Q$ にも点を加えた分割なので、補題から
 
 $$L(f,P)\leq L(f,P\cup Q)\leq U(f,P\cup Q)\leq U(f,Q)$$
 
-です。$\inf_P U(f,P)$ は、$[a,b]$ のすべての分割 $P$ にわたる $U(f,P)$ の下限です。$\sup_P L(f,P)$ は、すべての分割 $P$ にわたる $L(f,P)$ の上限です。$L(f,P)$ はすべての $U(f,Q)$ 以下の数です。下限はそのような数のうち最大のものなので、$L(f,P)\leq\inf_Q U(f,Q)$ です。$\inf_Q U(f,Q)$ は、すべての分割にわたる下限 $\inf_P U(f,P)$ と同じ値なので、$L(f,P)\leq\inf_P U(f,P)$ です。これがすべての $P$ で成り立つので、$\sup_P L(f,P)\leq\inf_P U(f,P)$ がつねに成り立ちます。
+です。分割 $P$ を $1$ つ固定すると、$L(f,P)$ はすべての $U(f,Q)$ 以下の数です。下限はそのような数のうち最大のものなので、$L(f,P)\leq\inf_Q U(f,Q)$ です。この不等式はどの $P$ についても成り立ちます。したがって、上限の定義から $\sup_P L(f,P)\leq\inf_Q U(f,Q)$ です。つまり、$\sup_P L(f,P)\leq\inf_P U(f,P)$ がつねに成り立ちます。
 
 **定理（ダルブー和による判定）**：有界な関数 $f$ について、次の $2$ つは同値である。
 
@@ -89,13 +91,32 @@ $$L(f,P)\leq L(f,P\cup Q)\leq U(f,P\cup Q)\leq U(f,Q)$$
 
 さらにこのとき、$\int_a^b f(x)\,dx=\inf_P U(f,P)=\sup_P L(f,P)$ である。
 
-**リーマン積分可能から $\varepsilon$ 条件への向きの証明**：$I=\int_a^b f(x)\,dx$ とし、$\varepsilon>0$ をとります。定義の $\delta$ をとり、$\|P\|<\delta$ の分割 $P$ を $1$ つ固定します。$M_k-\varepsilon$ は上限 $M_k$ より小さいので、小区間のすべての値以上ではありません。そこで、各小区間で $f(t_k)>M_k-\varepsilon$ となる代表点 $t_k$ を選べます。小区間の幅の合計は $b-a$ なので、$U(f,P)<S(f,P,t)+\varepsilon(b-a)<I+\varepsilon+\varepsilon(b-a)$ です。同じように $f(t'_k)<m_k+\varepsilon$ となる代表点 $t'$ を選ぶと、$L(f,P)>I-\varepsilon-\varepsilon(b-a)$ です。$\varepsilon'=\varepsilon(1+b-a)$ とおくと、
+**リーマン積分可能から $\varepsilon$ 条件への向きの証明**：$I=\int_a^b f(x)\,dx$ とし、$\varepsilon>0$ をとります。定義の条件で、この $\varepsilon$ に対する $\delta$ をとり、$\|P\|<\delta$ の分割 $P$ を $1$ つ固定します。以下では、同じ $\varepsilon$ を代表点の選び方にも使います。
 
-$$I-\varepsilon'<L(f,P)\leq\sup_P L(f,P)\leq\inf_P U(f,P)\leq U(f,P)<I+\varepsilon'$$
+$M_k-\varepsilon$ は上限 $M_k$ より小さいので、小区間のすべての値以上ではありません。そこで、各小区間で $M_k<f(t_k)+\varepsilon$ となる代表点 $t_k$ を選べます。この不等式に幅 $x_k-x_{k-1}$ を掛けて $k$ について足し、定義の条件 $S(f,P,t)<I+\varepsilon$ を使うと、
 
-です。したがって $U(f,P)-L(f,P)<2\varepsilon'$ です。$\varepsilon$ を小さくとれば $2\varepsilon'$ はいくらでも小さくなるので、$\varepsilon$ 条件が成り立ちます。また $\varepsilon$ は任意なので、$\inf_P U(f,P)=\sup_P L(f,P)=I$ です。$\square$
+$$U(f,P)<S(f,P,t)+\varepsilon(b-a)<I+\varepsilon(1+b-a)$$
 
-逆向き（$\varepsilon$ 条件からリーマン積分可能）の証明は、参考文献の杉浦『解析入門I』に譲ります。同書の「ダルブーの定理」は、$\|P\|\to0$ のとき $U(f,P)$ が $\inf_P U(f,P)$ に、$L(f,P)$ が $\sup_P L(f,P)$ に近づくことを述べた定理です。逆向きは、この定理から導かれます。$\varepsilon$ 条件のもとでは、$0\leq\inf_P U(f,P)-\sup_P L(f,P)\leq U(f,P)-L(f,P)<\varepsilon$ となる分割 $P$ があり、$\varepsilon$ は任意なので、この $2$ つの値は一致します。リーマン和 $S(f,P,t)$ は $L(f,P)$ と $U(f,P)$ の間にあるので、その値に近づきます。
+です。同じように、$m_k>f(t'_k)-\varepsilon$ となる代表点 $t'$ を選ぶと、$L(f,P)>I-\varepsilon(1+b-a)$ です。$\sup_P L(f,P)\leq\inf_P U(f,P)$ と合わせると、
+
+$$I-\varepsilon(1+b-a)<L(f,P)\leq\sup_P L(f,P)\leq\inf_P U(f,P)\leq U(f,P)<I+\varepsilon(1+b-a)$$
+
+です。$\varepsilon$ を小さくとれば $U(f,P)-L(f,P)<2\varepsilon(1+b-a)$ はいくらでも小さくなるので、$\varepsilon$ 条件が成り立ちます。また $\varepsilon$ は任意なので、$\inf_P U(f,P)=\sup_P L(f,P)=I$ です。$\square$
+
+**$\varepsilon$ 条件からリーマン積分可能への向きの証明**：$f$ は有界なので、すべての $x\in[a,b]$ で $|f(x)|\leq M$ となる $M>0$ をとります。$\varepsilon$ 条件のもとでは、どの $\varepsilon>0$ にも $0\leq\inf_P U(f,P)-\sup_P L(f,P)\leq U(f,P)-L(f,P)<\varepsilon$ となる分割 $P$ があります。$\varepsilon$ は任意なので $\inf_P U(f,P)=\sup_P L(f,P)$ です。この値を $I$ とおきます。
+
+$\varepsilon>0$ をとり、$U(f,Q)-L(f,Q)<\varepsilon$ となる分割 $Q$ を $1$ つ固定します。$Q$ の点のうち $a$、$b$ 以外のものの個数を $N$ とし、$\delta=\varepsilon/(4MN+1)$ とおきます。$\|P\|<\delta$ を満たす分割 $P$ を任意にとり、$P\cup Q$ と比べます。
+
+- $P$ の小区間のうち、内部に $Q$ の点を含まないものは、$P\cup Q$ でもそのまま小区間なので、$U$ への寄与は変わりません。
+- 内部に $Q$ の点を含む小区間は $N$ 個以下です。そのような小区間の $U(f,P)$ への寄与は（幅）$\times M$ 以下で、$U(f,P\cup Q)$ への寄与は（幅）$\times(-M)$ 以上です。そのため、寄与の差は $2M\times$（幅）以下で、$2M\delta$ 未満です。
+
+この $2$ つと補題を合わせると、
+
+$$U(f,P)\leq U(f,P\cup Q)+2MN\delta\leq U(f,Q)+2MN\delta$$
+
+です。同じように $L(f,P)\geq L(f,Q)-2MN\delta$ なので、$U(f,P)-L(f,P)\leq U(f,Q)-L(f,Q)+4MN\delta<2\varepsilon$ です。
+
+どの代表点 $t$ についても $L(f,P)\leq S(f,P,t)\leq U(f,P)$ で、$I$ についても $L(f,P)\leq\sup_P L(f,P)=I=\inf_P U(f,P)\leq U(f,P)$ です。よって $|S(f,P,t)-I|\leq U(f,P)-L(f,P)<2\varepsilon$ です。$\varepsilon$ は任意なので、$f$ はリーマン積分可能で、その積分は $I$ です。$\square$
 
 > [!IMPORTANT]
 > 有界な関数がリーマン積分可能かどうかは、$U(f,P)-L(f,P)$ をいくらでも小さくできる分割があるかどうかで判定できます。
@@ -111,17 +132,27 @@ $$I-\varepsilon'<L(f,P)\leq\sup_P L(f,P)\leq\inf_P U(f,P)\leq U(f,P)<I+\varepsil
 - 任意の $\varepsilon>0$ に対して、$x$、$y$ によらない $\delta>0$ が存在する。
 - $[a,b]$ の $2$ 点 $x$、$y$ が $|x-y|<\delta$ を満たせば、$|f(x)-f(y)|<\varepsilon$ が成り立つ。
 
-ふつうの連続性では、$\delta$ は点ごとに選んでよく、点によって変わります。一様連続性では、$1$ つの $\delta$ が区間のすべての点で使えます。有界閉区間上の連続関数が一様連続であることの証明は、参考文献の杉浦『解析入門I』に譲ります。
+ふつうの連続性では、$\delta$ は点ごとに選んでよく、点によって変わります。一様連続性では、$1$ つの $\delta$ が区間のすべての点で使えます。
 
-**証明**：「積分」でも使ったとおり、閉区間で連続な関数は最大値と最小値をとるので、$f$ は有界です。$\varepsilon>0$ を $1$ つとり、一様連続性の $\delta$ をとります。$\|P\|<\delta$ を満たす分割 $P$ を考えます。同じ小区間の $2$ 点の距離は $\delta$ 未満なので、その $2$ 点での値の差は $\varepsilon$ 未満です。小区間の中の値の差がすべて $\varepsilon$ 未満なので、上限と下限の差は $\varepsilon$ 以下です。つまり、各小区間で $M_k-m_k\leq\varepsilon$ です。
+**補題（一様連続性）**：有界閉区間 $[a,b]$ 上の連続関数 $f$ は、$[a,b]$ 上で一様連続である。
+
+**証明**：$f$ が一様連続でないとします。このとき、ある $\varepsilon_0>0$ について、どんな $\delta>0$ をとっても、$|x-y|<\delta$ かつ $|f(x)-f(y)|\geq\varepsilon_0$ となる $2$ 点 $x$、$y$ があります。$\delta=1/n$ として、そのような $2$ 点を $x_n$、$y_n$ とします。数列 $\{x_n\}$ は $[a,b]$ の中にあって有界なので、「実数」で示したボルツァーノ＝ワイエルシュトラスの定理より、収束する部分列 $\{x_{n_k}\}$ があります。その極限を $c$ とすると、$a\leq x_{n_k}\leq b$ なので $c\in[a,b]$ です。$|y_{n_k}-x_{n_k}|<1/n_k$ なので、$\{y_{n_k}\}$ も $c$ に収束します。
+
+$f$ は $c$ で連続なので、ある $\delta>0$ があって、$|s-c|<\delta$ ならば $|f(s)-f(c)|<\varepsilon_0/2$ です。$k$ を十分大きくとると $|x_{n_k}-c|<\delta$、$|y_{n_k}-c|<\delta$ なので、
+
+$$|f(x_{n_k})-f(y_{n_k})|\leq|f(x_{n_k})-f(c)|+|f(c)-f(y_{n_k})|<\varepsilon_0$$
+
+です。これは $|f(x_{n_k})-f(y_{n_k})|\geq\varepsilon_0$ に矛盾します。$\square$
+
+**定理の証明**：まず $f$ が有界であることを示します。補題で $\varepsilon=1$ に対する $\delta$ をとり、$[a,b]$ を幅 $\delta$ 未満の有限個の小区間に分けます。各小区間の左端を $z_1,\dots,z_r$ とすると、どの $x\in[a,b]$ もいずれかの $z_j$ との距離が $\delta$ 未満なので、$|f(x)|<|f(z_j)|+1$ です。よって、$|f(x)|$ は $|f(z_1)|,\dots,|f(z_r)|$ の最大値に $1$ を足したもの未満で、$f$ は有界です。
+
+$\varepsilon>0$ を $1$ つとり、補題の $\delta$ をとります。$\|P\|<\delta$ を満たす分割 $P$ を考えます。同じ小区間の $2$ 点の距離は $\delta$ 未満なので、その $2$ 点での値の差は $\varepsilon$ 未満です。小区間の中の値の差がすべて $\varepsilon$ 未満なので、上限と下限の差は $\varepsilon$ 以下です。つまり、各小区間で $M_k-m_k\leq\varepsilon$ です。
 
 小区間の幅の合計は $b-a$ なので、
 
 $$U(f,P)-L(f,P)=\sum_{k=1}^n (M_k-m_k)(x_k-x_{k-1})\leq\varepsilon\sum_{k=1}^n (x_k-x_{k-1})=\varepsilon(b-a)$$
 
-です。
-
-$\|P\|<\delta$ のとき、$L(f,P)\leq\sup_P L(f,P)\leq\inf_P U(f,P)\leq U(f,P)$ なので、$0\leq\inf_P U(f,P)-\sup_P L(f,P)\leq\varepsilon(b-a)$ です。$\varepsilon$ は任意なので $\inf_P U(f,P)=\sup_P L(f,P)$ です。この値を $I$ とおきます。$I$ と、どの代表点 $t$ についてのリーマン和 $S(f,P,t)$ も、$L(f,P)$ 以上 $U(f,P)$ 以下なので、$|S(f,P,t)-I|\leq U(f,P)-L(f,P)\leq\varepsilon(b-a)$ です。$\varepsilon(b-a)$ はいくらでも小さくできるので、$f$ はリーマン積分可能で、その積分は $I$ です。$\square$
+です。正の数 $\eta$ が与えられたら、$\varepsilon$ を $\eta/(b-a)$ より小さくとれば、$U(f,P)-L(f,P)<\eta$ となる分割があります。$f$ は有界なので、「可積分性の判定」の節のダルブー和による判定（$\varepsilon$ 条件からリーマン積分可能への向き）より、$f$ はリーマン積分可能です。$\square$
 
 > [!NOTE]
 > これで、「積分」で述べた「連続な関数なら、代表点によらず同じ値に収束する」ことが示されました。
@@ -138,13 +169,13 @@ $$\int_a^b f(x)\,dx=\int_a^c f(x)\,dx+\int_c^b f(x)\,dx$$
 
 である。
 
-**証明**：まず、$[a,c]$、$[c,b]$ 上でのリーマン積分可能性を示します。「可積分性の判定」の節の命題より、$f$ は有界です。同じ節のダルブー和による判定（リーマン積分可能 ⇒ $\varepsilon$ 条件の向き）から、任意の $\varepsilon>0$ に対して $U(f,P)-L(f,P)<\varepsilon$ となる $[a,b]$ の分割 $P$ があります。$P$ に点 $c$ を加えた分割を $P'$ とすると、同じ節の補題より $U(f,P')\leq U(f,P)$、$L(f,P')\geq L(f,P)$ なので、
+**証明**：まず、$[a,c]$、$[c,b]$ 上でのリーマン積分可能性を示します。「可積分性の判定」の節の命題より、$f$ は有界です。同じ節のダルブー和による判定（リーマン積分可能から $\varepsilon$ 条件への向き）から、任意の $\varepsilon>0$ に対して $U(f,P)-L(f,P)<\varepsilon$ となる $[a,b]$ の分割 $P$ があります。$P$ に点 $c$ を加えた分割を $P'$ とすると、同じ節の補題より $U(f,P')\leq U(f,P)$、$L(f,P')\geq L(f,P)$ なので、
 
 $$U(f,P')-L(f,P')\leq U(f,P)-L(f,P)<\varepsilon$$
 
 です。
 
-$P'$ の点のうち、$c$ 以下のものは $[a,c]$ の分割 $P_1$ を、$c$ 以上のものは $[c,b]$ の分割 $P_2$ をなします。$U(f,P')-L(f,P')$ は、$U(f,P_1)-L(f,P_1)$ と $U(f,P_2)-L(f,P_2)$ の和です。どちらも $0$ 以上なので、それぞれ $\varepsilon$ 未満です。ダルブー和による判定（$\varepsilon$ 条件 ⇒ リーマン積分可能の向き）より、$f$ は $[a,c]$ と $[c,b]$ の上でリーマン積分可能です。
+$P'$ の点のうち、$c$ 以下のものは $[a,c]$ の分割 $P_1$ を、$c$ 以上のものは $[c,b]$ の分割 $P_2$ をなします。$U(f,P')-L(f,P')$ は、$U(f,P_1)-L(f,P_1)$ と $U(f,P_2)-L(f,P_2)$ の和です。どちらも $0$ 以上なので、それぞれ $\varepsilon$ 未満です。ダルブー和による判定（$\varepsilon$ 条件からリーマン積分可能への向き）より、$f$ は $[a,c]$ と $[c,b]$ の上でリーマン積分可能です。
 
 次に、等式を示します。以下、$\int_a^b f(x)\,dx$ を $\int_a^b f$ と略記します。$\varepsilon>0$ をとります。$[a,b]$、$[a,c]$、$[c,b]$ のどれでも定義の条件が使えるように、$3$ つの区間の定義の $\delta$ のうち最小のものを $\delta_0$ とします。幅の最大値が $\delta_0$ 未満の $[a,c]$ の分割 $Q_1$ と $[c,b]$ の分割 $Q_2$ をとり、それぞれに代表点 $s^{(1)}$、$s^{(2)}$ を選びます。$Q_1$ と $Q_2$ を合わせた $[a,b]$ の分割を $Q$、代表点の組を $s$ とすると、$\|Q\|<\delta_0$ で、$S(f,Q,s)=S(f,Q_1,s^{(1)})+S(f,Q_2,s^{(2)})$ です。よって、三角不等式から
 
@@ -264,8 +295,7 @@ $$f(x) = \begin{cases} 1 & (x \text{ が有理数のとき}) \\ 0 & (x \text{ �
 > 有界な関数 $f$ が $[a,b]$ 上リーマン積分可能であることは、$f$ の不連続点全体の測度が $0$ であることと同値です。ディリクレ関数は $[0,1]$ のすべての点で不連続なので、この条件を満たしません。\
 > $f\geq0$ が $[a,b]$ 上リーマン積分可能ならば、$f$ のルベーグ積分も定まり、$2$ つの積分の値は一致します。この意味で、ルベーグ積分はリーマン積分を広げたものです。
 
-**参考文献**：杉浦光夫『解析入門I』東京大学出版会, 1980.\
-Royden, H. L. & Fitzpatrick, P. M. (2010). *Real Analysis* (4th ed.). Prentice Hall.
+**参考文献**：Royden, H. L. & Fitzpatrick, P. M. (2010). *Real Analysis* (4th ed.). Prentice Hall.
 
 ---
 
