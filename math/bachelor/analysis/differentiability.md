@@ -1,6 +1,6 @@
 ---
 title: 微分の厳密な定義
-description: "微分可能性を極限を用いて厳密に定義し、微分可能ならば連続であることの証明、絶対値関数を用いた連続だが微分不可能な反例の証明、至る所微分不可能なワイエルシュトラス関数を示したうえで、偏微分・全微分・ヤコビ行列による多変数への拡張とフレシェ微分への一般化を扱う"
+description: "微分可能性を極限を用いて厳密に定義し、微分可能ならば連続であることと、絶対値関数が連続だが微分不可能であることをε-δ論法で証明したうえで、偏微分・全微分・ヤコビ行列による多変数への拡張と連鎖律の証明を扱う"
 goal: "微分可能ならば連続であることを証明し、連続だが微分不可能な例を証明つきで説明し、偏微分・全微分・ヤコビ行列による多変数への一般化を扱えるようになる"
 tags: [math, analysis, derivatives]
 stage: bachelor
@@ -19,6 +19,8 @@ requires:
     path: epsilon-delta.md
   - title: 行列の積
     path: ../linear-algebra/matrices-product.md
+  - title: 微分の応用
+    path: ../../advanced/analysis/derivatives-applications.md
 ---
 
 ## 微分可能性と連続性
@@ -29,143 +31,330 @@ $$f'(x_0) = \lim_{h \to 0} \frac{f(x_0+h) - f(x_0)}{h}$$
 
 がε-δ論法の意味で存在することです。
 
+極限の中の分数 $\dfrac{f(x_0+h) - f(x_0)}{h}$ を**差分商**といいます。差分商は、前提記事「微分」で平均変化率と呼んだものと同じです。
+
 **定理**：$f$ が $x_0$ で微分可能ならば、$f$ は $x_0$ で連続である。
 
-**証明**：$f$ が $x_0$ で微分可能であるとは、極限 $f'(x_0) = \displaystyle\lim_{h \to 0} \frac{f(x_0+h) - f(x_0)}{h}$ が存在することです。$h \neq 0$ のとき、
+前提記事「微分」では、極限の積の性質を使ってこの定理を示しました。ここではε-δ論法の定義だけから、連続性の $\delta$ を具体的に作ります。
 
-$$f(x_0+h) - f(x_0) = \frac{f(x_0+h) - f(x_0)}{h} \cdot h$$
+**証明**：上の定義の極限 $f'(x_0)$ が存在するとします。示すことは、任意の $\varepsilon>0$ に対して $\delta>0$ があり、$|h|<\delta$ ならば $|f(x_0+h)-f(x_0)|<\varepsilon$ となることです。これが $x_0$ での連続性です。
 
-と書けるので、両辺の $h \to 0$ での極限を考えると、極限の積の性質（それぞれの極限が存在すれば積の極限は極限の積に等しい）から、
+定義の極限で $\varepsilon=1$ とすると、ある $\delta_1>0$ があって、$0<|h|<\delta_1$ ならば
 
-$$\lim_{h \to 0} \bigl(f(x_0+h) - f(x_0)\bigr) = \left(\lim_{h \to 0} \frac{f(x_0+h) - f(x_0)}{h}\right) \cdot \left(\lim_{h \to 0} h\right) = f'(x_0) \cdot 0 = 0$$
+$$\left|\frac{f(x_0+h)-f(x_0)}{h}-f'(x_0)\right|<1$$
 
-よって $\displaystyle\lim_{h \to 0} f(x_0+h) = f(x_0)$、すなわち $f$ は $x_0$ で連続です。$\blacksquare$
+が成り立ちます。このとき三角不等式より
+
+$$\left|\frac{f(x_0+h)-f(x_0)}{h}\right|\le\left|\frac{f(x_0+h)-f(x_0)}{h}-f'(x_0)\right|+|f'(x_0)|<1+|f'(x_0)|$$
+
+です。両辺に $|h|$ を掛けると、$0<|h|<\delta_1$ のとき
+
+$$|f(x_0+h)-f(x_0)|<\bigl(|f'(x_0)|+1\bigr)|h|$$
+
+となります。
+
+そこで
+
+$$\delta=\min\left\{\delta_1,\ \frac{\varepsilon}{|f'(x_0)|+1}\right\}$$
+
+とおきます。$0<|h|<\delta$ ならば、$|h|<\delta_1$ と $|h|<\dfrac{\varepsilon}{|f'(x_0)|+1}$ がともに成り立つので、
+
+$$|f(x_0+h)-f(x_0)|<\bigl(|f'(x_0)|+1\bigr)|h|<\bigl(|f'(x_0)|+1\bigr)\cdot\frac{\varepsilon}{|f'(x_0)|+1}=\varepsilon$$
+
+です。$h=0$ では $|f(x_0+h)-f(x_0)|=0$ なので、やはり $\varepsilon$ より小さくなります。よって $|h|<\delta$ ならば $|f(x_0+h)-f(x_0)|<\varepsilon$ であり、$f$ は $x_0$ で連続です。$\blacksquare$
 
 ---
 
 ## 逆は成り立たない：連続だが微分不可能な例
 
-上の定理の逆、すなわち「連続ならば微分可能」は成り立ちません。最も基本的な反例は $f(x) = |x|$ です。
+「微分可能性と連続性」の節の定理の逆、すなわち「連続ならば微分可能」は成り立ちません。最も基本的な反例は $f(x) = |x|$ です。
 
 **命題**：$f(x) = |x|$ は $x=0$ で連続だが微分可能でない。
 
-**証明**：連続性は $\displaystyle\lim_{h\to 0}|h| = 0 = f(0)$ より明らかです。微分可能性を調べるため、右側極限と左側極限をそれぞれ計算します。
+**証明**：まず連続性を示します。任意の $\varepsilon>0$ に対して $\delta=\varepsilon$ ととれば、$|h|<\delta$ のとき $\bigl||h|-0\bigr|=|h|<\varepsilon$ です。よって $f$ は $x=0$ で連続です。
 
-$$\lim_{h \to 0^+} \frac{f(0+h)-f(0)}{h} = \lim_{h \to 0^+} \frac{|h|}{h} = \lim_{h \to 0^+} \frac{h}{h} = 1$$
+次に微分可能でないことを示します。$x=0$ での差分商は
 
-$$\lim_{h \to 0^-} \frac{f(0+h)-f(0)}{h} = \lim_{h \to 0^-} \frac{|h|}{h} = \lim_{h \to 0^-} \frac{-h}{h} = -1$$
+$$\frac{f(0+h)-f(0)}{h}=\frac{|h|}{h}=\begin{cases}1 & (h>0)\\ -1 & (h<0)\end{cases}$$
 
-右側極限と左側極限が一致しない（$1 \neq -1$）ため、$\displaystyle\lim_{h\to 0}\frac{f(h)-f(0)}{h}$ 自体は存在しません。よって $f$ は $x=0$ で微分可能ではありません。$\blacksquare$
+です。
 
-グラフで見ると、$x=0$ で折れ曲がっており、接線の傾きが左右で食い違う（$-1$ と $1$）ため、ただ1つの接線が定まらないことに対応します。
+この差分商の $h\to0$ での極限 $L$ が存在すると仮定します。極限の定義で $\varepsilon=1$ とすると、ある $\delta>0$ があって、$0<|h|<\delta$ ならば $\left|\dfrac{|h|}{h}-L\right|<1$ が成り立ちます。$h=\delta/2$ と $h=-\delta/2$ はどちらも $0<|h|<\delta$ を満たすので、
 
-**至る所微分不可能な連続関数（ワイエルシュトラス関数）**：$|x|$ の非微分可能性は $x=0$ という1点だけでしたが、もっと極端に、**定義域のどの点でも微分不可能**でありながら**至る所連続**であるような関数も存在します。
+$$|1-L|<1,\qquad |-1-L|<1$$
 
-$$f(x) = \sum_{n=0}^{\infty} a^n \cos(b^n \pi x) \quad (0 < a < 1,\ b\text{ は奇数},\ ab > 1 + 3\pi/2)$$
+です。すると三角不等式より
 
-がその例です。各項が有界かつ係数 $a^n$ が幾何級数的に減衰するため、ワイエルシュトラスのM判定法により級数は一様収束し、$f$ は至る所連続になります。ワイエルシュトラスのM判定法とは、各項の絶対値を上から抑える数列 $\{M_n\}$ が存在し、級数 $\sum M_n$ が収束すれば、もとの級数は一様収束するという判定法のことです（ここでは $M_n = a^n$ として、幾何級数 $\sum a^n$ の収束に対応させています）。
+$$2=|1-(-1)|\le|1-L|+|L-(-1)|=|1-L|+|-1-L|<1+1=2$$
 
-一方で微分可能性については、どの点 $x_0$ をとっても差分商 $\frac{f(x_0+h)-f(x_0)}{h}$ が $h\to 0$ で振動して収束しないことが示され（$b$ が十分大きい高周波成分が差分商を支配し続けるため）、至る所微分不可能になります。この証明は級数の評価が煩雑なため、完全な証明は原論文・教科書に譲ります。
+となり、$2<2$ という矛盾が生じます。よって差分商の極限は存在せず、$f$ は $x=0$ で微分可能ではありません。$\blacksquare$
 
-**参考文献**：Weierstrass, K. (1872). Über continuirliche Functionen eines reellen Argumentes. *Monatsber. Königl. Preuss. Akad. Wiss. Berlin*, 71–74.\
-Rudin, W. (1976). *Principles of Mathematical Analysis* (3rd ed.). McGraw-Hill. (Weierstrass関数の完全な証明を含む)
+グラフで見ると、$f(x)=|x|$ は $x=0$ で折れ曲がっています。差分商が $h>0$ では $1$、$h<0$ では $-1$ をとり、接線の傾きが左右で食い違うため、ただ $1$ つの接線が定まりません。
+
+> [!TIP]
+> $f(x)=|x|$ が微分可能でないのは、$x=0$ の $1$ 点だけです。一方で、どの点でも連続でありながら、どの点でも微分可能でない関数も存在します。例えば
+>
+> $$f(x)=\sum_{n=0}^{\infty}a^n\cos(b^n\pi x)\quad(0<a<1,\ b\text{ は奇数},\ ab>1+3\pi/2)$$
+>
+> がそうです。この関数はワイエルシュトラス関数と呼ばれます。
+>
+> $|\cos(b^n\pi x)|\le 1$ より、$|a^n\cos(b^n\pi x)|\le a^n$ です。したがって、この級数と第 $N$ 項までの和との差の絶対値は、$x$ によらず $\sum_{n>N}a^n$ 以下です。$0<a<1$ より、これは $N\to\infty$ で $0$ に近づきます。よって級数は一様収束します。各項は連続関数であり、前提記事「極限の厳密な定義」で見たとおり一様収束のもとでは連続性が保たれるので、$f$ も連続です。
+>
+> どの点でも微分可能でないことの証明は長くなるため、参考文献に譲ります。
+>
+> **参考文献**：Weierstrass, K. (1895). Über continuirliche Functionen eines reellen Arguments, die für keinen Werth des letzteren einen bestimmten Differentialquotienten besitzen. In *Mathematische Werke*, Bd. 2, 71–74. Mayer & Müller.（$1872$ 年のベルリン科学アカデミーでの講演。一次資料）\
+> Hardy, G. H. (1916). Weierstrass's non-differentiable function. *Transactions of the American Mathematical Society*, 17(3), 301–325.（この余弦級数がどの点でも微分可能でないことを、より弱い条件 $ab\ge 1$ のもとで証明している）
 
 ---
 
-## 多変数への拡張：偏微分と全微分
+## 偏微分と全微分
 
-1変数の微分は、複数の変数を持つ関数 $f: \mathbb{R}^n \to \mathbb{R}$ に一般化できます。
+$1$ 変数の微分を、複数の変数を持つ関数 $f: \mathbb{R}^n \to \mathbb{R}$ に一般化します。$\mathbb{R}^n$ の点を $x=(x_1,\ldots,x_n)$ と書きます。第 $i$ 成分だけが $1$ で、他の成分が $0$ のベクトルを $e_i$ と書きます。
 
-**偏微分**：他の変数を固定して1変数だけ動かす極限。
+**定義**：点 $x$ における $f$ の $x_i$ についての**偏微分**を
 
-$$\frac{\partial f}{\partial x_i} = \lim_{h\to 0} \frac{f(x + he_i) - f(x)}{h}$$
+$$\frac{\partial f}{\partial x_i}(x) = \lim_{t\to 0} \frac{f(x + te_i) - f(x)}{t}$$
 
-しかし、すべての偏微分が存在しても $f$ が連続であるとは限りません。例えば、$f(0,0) = 0$、$(x,y) \neq (0,0)$ のとき $f(x,y) = \dfrac{xy}{x^2+y^2}$ で定める関数を考えます。原点での偏微分は
+で定めます。これは、他の変数を固定して $x_i$ だけを動かしたときの微分です。
 
-$$\frac{\partial f}{\partial x}(0,0) = \lim_{h\to 0}\frac{f(h,0)-f(0,0)}{h} = \lim_{h\to 0}\frac{0}{h} = 0$$
+「微分可能性と連続性」の節の定理で見たとおり、$1$ 変数では微分可能なら連続でした。しかし多変数では、すべての偏微分が存在しても $f$ が連続であるとは限りません。例えば、$f(0,0) = 0$、$(x,y) \neq (0,0)$ のとき $f(x,y) = \dfrac{xy}{x^2+y^2}$ で定める関数を考えます。原点での偏微分は
 
-となり、同様に $\dfrac{\partial f}{\partial y}(0,0) = 0$ も存在します。しかし $y=x$ に沿って原点に近づくと $f(x,x) = \dfrac{x^2}{2x^2} = \dfrac{1}{2}$（$x\neq 0$）となり $f(0,0)=0$ に収束しないため、$f$ は原点で連続ではありません。このように偏微分の存在だけでは不十分であり、より強い条件が**全微分可能性**です。
+$$\frac{\partial f}{\partial x}(0,0) = \lim_{t\to 0}\frac{f(t,0)-f(0,0)}{t} = \lim_{t\to 0}\frac{0}{t} = 0$$
 
-**定義**：線形写像 $A$ が存在して $f(x+h) = f(x) + Ah + o(\|h\|)$（$h \to 0$）が成り立つとき、$f$ は**全微分可能**であるといいます。ここで $o(\|h\|)$ とは、$h \to 0$ のとき $\|h\|$ で割った極限が0になるような量を表します。
+となり、同様に $\dfrac{\partial f}{\partial y}(0,0) = 0$ も存在します。しかし $y=x$ に沿って原点に近づくと $f(x,x) = \dfrac{x^2}{2x^2} = \dfrac{1}{2}$（$x\neq 0$）となり、$f(0,0)=0$ に収束しません。よって $f$ は原点で連続ではありません。このように、偏微分が存在するだけでは、$1$ 変数の微分可能性に代わる条件としては弱すぎます。そこで、より強い条件として全微分可能性を考えます。
 
-全微分可能ならば、すべての偏微分が存在します。実際、$h = te_i$（$t$ はスカラー）として定義の式 $f(x+h) = f(x) + Ah + o(\|h\|)$ に代入し、両辺を $t$（$t\neq 0$）で割ると、
+$1$ 変数の微分可能性の定義は差分商、つまり $h$ で割る形をしています。多変数では $h$ がベクトルになり、ベクトルでは割れないので、この形のままでは持ち込めません。
 
-$$\frac{f(x+te_i)-f(x)}{t} = \frac{t\,Ae_i + o(|t|)}{t} = Ae_i + \frac{o(|t|)}{t}$$
+そこで、$1$ 変数の定義を割り算を使わない形に書き直します。数 $a$ に対して $r(h)=f(x_0+h)-f(x_0)-ah$ とおくと、$h\neq0$ のとき
 
-ここで $t\to 0$ のとき $\dfrac{o(|t|)}{t}\to 0$ となるので、
+$$\frac{r(h)}{h}=\frac{f(x_0+h)-f(x_0)}{h}-a$$
 
-$$\lim_{t\to 0}\frac{f(x+te_i)-f(x)}{t} = Ae_i$$
+です。右辺は差分商から $a$ を引いたものなので、「$f$ が $x_0$ で微分可能で $f'(x_0)=a$」は「$\dfrac{r(h)}{h}\to0$」と同じ条件です。さらに $\left|\dfrac{r(h)}{h}\right|=\dfrac{|r(h)|}{|h|}$ なので、次のように言い換えられます。
 
-すなわち $\dfrac{\partial f}{\partial x_i} = Ae_i$ であり、線形写像 $A$ の第 $i$ 成分は $\dfrac{\partial f}{\partial x_i}$ に一致します。したがって $Ah = \sum_i \dfrac{\partial f}{\partial x_i}h_i$ であり、$df = \sum_i \dfrac{\partial f}{\partial x_i}dx_i$ を**全微分**といいます。
+$$f \text{ が } x_0 \text{ で微分可能で } f'(x_0)=a \iff f(x_0+h)=f(x_0)+ah+r(h),\quad \lim_{h\to0}\frac{|r(h)|}{|h|}=0$$
 
-各成分 $f_i$ に対して同様の議論を適用すると、$f: \mathbb{R}^n \to \mathbb{R}^m$ の微分は、偏微分を並べた**ヤコビ行列** $Jf = \left(\dfrac{\partial f_i}{\partial x_j}\right)$ で表され、連鎖律は行列の積の形になります。
+この形なら、$ah$ を行列とベクトルの積に、$|h|$ をベクトルの長さに置き換えて、多変数に持ち込めます。
 
-具体例として $f(x,y) = (x^2y,\ x+y)$（$f: \mathbb{R}^2 \to \mathbb{R}^2$）を考えると、各成分の偏微分は $\dfrac{\partial f_1}{\partial x}=2xy$、$\dfrac{\partial f_1}{\partial y}=x^2$、$\dfrac{\partial f_2}{\partial x}=1$、$\dfrac{\partial f_2}{\partial y}=1$ なので、ヤコビ行列は
+**定義**：$f:\mathbb{R}^n\to\mathbb{R}$ が点 $x$ で**全微分可能**であるとは、$1\times n$ 行列 $A=(a_1\ \cdots\ a_n)$ があって、
+
+$$f(x+h)=f(x)+Ah+r(h),\qquad \lim_{h\to0}\frac{|r(h)|}{\|h\|}=0$$
+
+が成り立つことです。
+
+ここで $h=(h_1,\ldots,h_n)$ は $\mathbb{R}^n$ のベクトルで、縦ベクトルとみます。$Ah=a_1h_1+\cdots+a_nh_n$ は行列の積です。$\|h\|=\sqrt{h_1^2+\cdots+h_n^2}$ は $h$ の長さです。$r(h)$ は、$f(x+h)-f(x)-Ah$ として定まる量です。$A$ は点 $x$ ごとに決まります。$h\to0$ の極限は、前提記事「極限の厳密な定義」の極限の定義で、近づく先との距離を $\|h\|$ に置き換えて定めます。多変数の関数の連続性も、同じ置き換えで定めます。
+
+全微分可能性について調べる前に、行列とベクトルの積の長さを評価しておきます。$m\times n$ 行列 $M$ の $(i,j)$ 成分を $M_{ij}$ とし、成分の絶対値の和を $C_M=\sum_{i,j}|M_{ij}|$ とします。このとき、どのベクトル $v\in\mathbb{R}^n$ についても
+
+$$\|Mv\|\le C_M\|v\|$$
+
+が成り立ちます。ベクトルの長さは成分の絶対値の和以下です（両辺を $2$ 乗して比べるとわかります）。また、各成分について $|v_j|\le\|v\|$ です。この $2$ つから、次のように示せます。
+
+$$\|Mv\|\le\sum_{i=1}^m\left|\sum_{j=1}^n M_{ij}v_j\right|\le\sum_{i=1}^m\sum_{j=1}^n|M_{ij}|\,\|v\|=C_M\|v\|$$
+
+**定理**：$f$ が点 $x$ で全微分可能ならば、$f$ は $x$ で連続である。
+
+**証明**：定義の極限で $\varepsilon=1$ とすると、ある $\delta_1>0$ があって、$0<\|h\|<\delta_1$ ならば $|r(h)|<\|h\|$ です。$Ah$ は成分が $1$ つのベクトルなので、行列による長さの評価から $|Ah|\le C_A\|h\|$ です。よって $0<\|h\|<\delta_1$ のとき
+
+$$|f(x+h)-f(x)|=|Ah+r(h)|\le|Ah|+|r(h)|<(C_A+1)\|h\|$$
+
+です。あとは「微分可能性と連続性」の節の証明と同じく、任意の $\varepsilon>0$ に対して $\delta=\min\left\{\delta_1,\ \dfrac{\varepsilon}{C_A+1}\right\}$ ととれば、$\|h\|<\delta$ ならば $|f(x+h)-f(x)|<\varepsilon$ となります。$\blacksquare$
+
+これは、$1$ 変数の「微分可能ならば連続」に対応する定理です。したがって、上の反例の関数 $\dfrac{xy}{x^2+y^2}$ は原点で連続でないので、原点で全微分可能でもありません。
+
+**定理**：$f$ が点 $x$ で全微分可能ならば、すべての偏微分 $\dfrac{\partial f}{\partial x_i}(x)$ が存在し、$A$ の第 $i$ 成分 $a_i$ に一致する。
+
+**証明**：定義の式で $h=te_i$（$t\neq0$）とおきます。次の $3$ つが成り立ちます。
+
+- $te_i$ は第 $i$ 成分だけが $t$ のベクトルなので、$\|te_i\|=|t|$ です。
+- 行列の積 $A(te_i)$ を計算すると第 $i$ 成分だけが残るので、$A(te_i)=a_it$ です。
+- $t\to0$ のとき $te_i\to0$ なので、$\left|\dfrac{r(te_i)}{t}\right|=\dfrac{|r(te_i)|}{\|te_i\|}\to0$ です。
+
+定義の式を $t$ で割ると
+
+$$\frac{f(x+te_i)-f(x)}{t}=\frac{a_it+r(te_i)}{t}=a_i+\frac{r(te_i)}{t}$$
+
+となり、$t\to0$ で右辺は $a_i$ に近づきます。$\blacksquare$
+
+したがって、全微分可能なとき、$A$ は偏微分を並べた行列
+
+$$A=\left(\frac{\partial f}{\partial x_1}(x)\ \cdots\ \frac{\partial f}{\partial x_n}(x)\right)$$
+
+としてただ $1$ つに定まります。
+
+逆に、偏微分がすべて存在するだけでは、全微分可能とは限りません。上の反例の関数 $\dfrac{xy}{x^2+y^2}$ は、原点で偏微分がすべて存在しますが、全微分可能ではありません。全微分可能であることを確かめるには、次の十分条件が使えます。
+
+$f$ の偏微分 $\dfrac{\partial f}{\partial x_1},\ldots,\dfrac{\partial f}{\partial x_n}$ がすべて $\mathbb{R}^n$ 全体で存在して連続なとき、$f$ は **$C^1$ 級** であるといいます。
+
+**定理**：$C^1$ 級の関数 $f:\mathbb{R}^n\to\mathbb{R}$ は、すべての点で全微分可能である。
+
+**証明**：点 $x$ をとり、$A=\left(\dfrac{\partial f}{\partial x_1}(x)\ \cdots\ \dfrac{\partial f}{\partial x_n}(x)\right)$、$r(h)=f(x+h)-f(x)-Ah$ とおきます。示すことは $\dfrac{|r(h)|}{\|h\|}\to0$ です。
+
+$x$ から $x+h$ へ、座標を $1$ つずつ動かして進みます。$p_0=x$、$p_j=p_{j-1}+h_je_j$（$j=1,\ldots,n$）とおくと $p_n=x+h$ なので、
+
+$$f(x+h)-f(x)=\sum_{j=1}^n\bigl(f(p_j)-f(p_{j-1})\bigr)$$
+
+です。
+
+$p_{j-1}$ と $p_j$ は第 $j$ 成分だけが違います。そこで $1$ 変数の関数 $\varphi_j(s)=f(p_{j-1}+se_j)$ を考えると、$f(p_j)-f(p_{j-1})=\varphi_j(h_j)-\varphi_j(0)$ です。偏微分の定義より、$\varphi_j$ はすべての $s$ で微分可能で、$\varphi_j'(s)=\dfrac{\partial f}{\partial x_j}(p_{j-1}+se_j)$ です。微分可能な関数は連続なので、$0$ と $h_j$ を両端とする区間で、$\varphi_j$ に前提記事「微分の応用」の平均値の定理が使えます。$h_j\neq0$ のとき、$0$ と $h_j$ の間のある $c_j$ について
+
+$$\varphi_j(h_j)-\varphi_j(0)=\varphi_j'(c_j)\,h_j$$
+
+です。$q_j=p_{j-1}+c_je_j$ とおくと、これは $f(p_j)-f(p_{j-1})=\dfrac{\partial f}{\partial x_j}(q_j)\,h_j$ と書けます。$h_j=0$ のときは $q_j=p_{j-1}$ とすれば、両辺が $0$ となって同じ式が成り立ちます。
+
+これを $r(h)$ に代入すると
+
+$$
+\begin{aligned}
+r(h)&=\sum_{j=1}^n\frac{\partial f}{\partial x_j}(q_j)\,h_j-\sum_{j=1}^n\frac{\partial f}{\partial x_j}(x)\,h_j\\
+&=\sum_{j=1}^n\left(\frac{\partial f}{\partial x_j}(q_j)-\frac{\partial f}{\partial x_j}(x)\right)h_j
+\end{aligned}
+$$
+
+です。各 $j$ で $|h_j|\le\|h\|$ なので、$h\neq0$ のとき
+
+$$\frac{|r(h)|}{\|h\|}\le\sum_{j=1}^n\left|\frac{\partial f}{\partial x_j}(q_j)-\frac{\partial f}{\partial x_j}(x)\right|$$
+
+です。
+
+$q_j-x=(h_1,\ldots,h_{j-1},c_j,0,\ldots,0)$ で $|c_j|\le|h_j|$ なので、$\|q_j-x\|\le\|h\|$ です。任意の $\varepsilon>0$ をとります。偏微分 $\dfrac{\partial f}{\partial x_j}$ は $x$ で連続なので、ある $\delta_j>0$ があって、$\|q-x\|<\delta_j$ ならば $\left|\dfrac{\partial f}{\partial x_j}(q)-\dfrac{\partial f}{\partial x_j}(x)\right|<\dfrac{\varepsilon}{n}$ です。$\delta=\min\{\delta_1,\ldots,\delta_n\}$ とすると、$0<\|h\|<\delta$ ならば $\|q_j-x\|<\delta_j$ なので、右辺の和は $\varepsilon$ より小さくなります。よって $\dfrac{|r(h)|}{\|h\|}\to0$ であり、$f$ は $x$ で全微分可能です。$\blacksquare$
+
+> [!IMPORTANT]
+> 全微分可能ならば、連続であり、すべての偏微分が存在する。偏微分が存在するだけではどちらも保証されないが、偏微分が連続（$C^1$ 級）なら全微分可能である。
+
+---
+
+## ヤコビ行列と連鎖律
+
+ここまでは、値が $1$ つの数である関数 $f:\mathbb{R}^n\to\mathbb{R}$ を考えました。次に、値がベクトルである関数 $f:\mathbb{R}^n\to\mathbb{R}^m$ を考えます。$f$ を成分で $f=(f_1,\ldots,f_m)$ と書きます。各 $f_i$ は $\mathbb{R}^n$ から $\mathbb{R}$ への関数です。
+
+$f$ が点 $x$ で全微分可能であることは、「偏微分と全微分」の節の定義で $A$ を $m\times n$ 行列に、$r(h)$ を $\mathbb{R}^m$ のベクトルに替えて、
+
+$$f(x+h)=f(x)+Ah+r(h),\qquad \lim_{h\to0}\frac{\|r(h)\|}{\|h\|}=0$$
+
+が成り立つことと定めます。
+
+$r(h)$ の第 $i$ 成分を $r_i(h)$、$A$ の第 $i$ 行を $A_i$ とすると、この式の第 $i$ 成分は $f_i(x+h)=f_i(x)+A_ih+r_i(h)$ です。各 $|r_i(h)|$ は $\|r(h)\|$ 以下です。また、$\|r(h)\|$ は $|r_1(h)|+\cdots+|r_m(h)|$ 以下です。したがって、$\dfrac{\|r(h)\|}{\|h\|}\to0$ は、すべての $i$ について $\dfrac{|r_i(h)|}{\|h\|}\to0$ となることと同じ条件です。つまり、$f$ が全微分可能であることと、各成分 $f_i$ が全微分可能であることは同値です。
+
+各 $f_i$ に「偏微分と全微分」の節の定理（全微分可能ならば偏微分が存在して $A$ の成分に一致する）を適用すると、$A$ の第 $i$ 行は $\left(\dfrac{\partial f_i}{\partial x_1}(x)\ \cdots\ \dfrac{\partial f_i}{\partial x_n}(x)\right)$ です。よって $A$ は、$(i,j)$ 成分が $\dfrac{\partial f_i}{\partial x_j}(x)$ の $m\times n$ 行列です。この行列を、$f$ の点 $x$ における**ヤコビ行列**といい、$Jf(x)$ と書きます。
+
+$$Jf(x)=\begin{pmatrix}\dfrac{\partial f_1}{\partial x_1}(x) & \cdots & \dfrac{\partial f_1}{\partial x_n}(x)\\ \vdots & & \vdots\\ \dfrac{\partial f_m}{\partial x_1}(x) & \cdots & \dfrac{\partial f_m}{\partial x_n}(x)\end{pmatrix}$$
+
+行は成分 $f_i$ に、列は変数 $x_j$ に対応します。また、各成分 $f_i$ が $C^1$ 級なら、「偏微分と全微分」の節の定理より各 $f_i$ は全微分可能なので、$f$ も全微分可能です。
+
+具体例として $f(x,y) = (x^2y,\ x+y)$（$f: \mathbb{R}^2 \to \mathbb{R}^2$）を考えます。各成分は多項式で、その偏微分も多項式なので連続です。よって $f$ は $C^1$ 級で、全微分可能です。各成分の偏微分は $\dfrac{\partial f_1}{\partial x}=2xy$、$\dfrac{\partial f_1}{\partial y}=x^2$、$\dfrac{\partial f_2}{\partial x}=1$、$\dfrac{\partial f_2}{\partial y}=1$ なので、ヤコビ行列は
 
 $$Jf(x,y) = \begin{pmatrix} 2xy & x^2 \\ 1 & 1 \end{pmatrix}$$
 
-となります。
+です。
 
-$$J(g \circ f)(x) = Jg(f(x)) \cdot Jf(x)$$
+全微分可能な写像を合成すると、合成した写像のヤコビ行列は、それぞれのヤコビ行列の積になります。
 
-ここで $Jg(f(x))$ は $y=f(x)$ における $g$ のヤコビ行列、$Jf(x)$ は $x$ における $f$ のヤコビ行列であり、異なる点での評価どうしの積であることに注意します。
+**定理（連鎖律）**：$f:\mathbb{R}^n\to\mathbb{R}^m$ が点 $x$ で、$g:\mathbb{R}^m\to\mathbb{R}^p$ が点 $f(x)$ で全微分可能ならば、$g\circ f$ は $x$ で全微分可能で、
 
-この連鎖律は、全微分可能性の定義から次のようにスケッチできます。$f$ が $x$ で、$g$ が $y=f(x)$ でそれぞれ全微分可能であるとすると、$f(x+h) = f(x) + (Jf)h + o(\|h\|)$、$g(y+k) = g(y) + (Jg)k + o(\|k\|)$ が成り立ちます。
+$$J(g\circ f)(x)=Jg(f(x))\,Jf(x)$$
 
-> [!NOTE]
-> 以下、式中の $Jf$ は $x$ での、$Jg$ は $y=f(x)$ での評価を表すものとし、簡潔のため評価点の表記は省略します。
+が成り立つ。
 
-ここで $k = (Jf)h + o(\|h\|)$ を代入すると、
+右辺は、$g$ のヤコビ行列を点 $f(x)$ で、$f$ のヤコビ行列を点 $x$ で求めて掛けたものです。前提記事「行列の積」で見たように、行列の積は順序を入れ替えると一般に値が変わります。右辺の積の順序は、合成 $g\circ f$ の順序（$f$ が先、$g$ が後）に対応させて書きます。
 
-$$g(f(x+h)) = g(f(x)) + (Jg)\bigl[(Jf)h + o(\|h\|)\bigr] + o(\|k\|)$$
+**証明**：$y=f(x)$、$P=Jf(x)$、$Q=Jg(y)$ とおきます。$P$ は $m\times n$ 行列、$Q$ は $p\times m$ 行列です。また、$k(h)=f(x+h)-f(x)$ とおきます。$f$ は $x$ で、$g$ は $y$ で全微分可能なので、
 
-となります。$Jg$ は行列（線形写像）なので和に分配でき、$(Jg)\bigl[(Jf)h+o(\|h\|)\bigr] = (Jg)(Jf)h + (Jg)\,o(\|h\|)$ と展開できます。$Jg$ は行列なのでノルムを一定の定数倍で抑えられるため、$(Jg)\,o(\|h\|)$ は依然として $o(\|h\|)$ です。また $k = (Jf)h + o(\|h\|)$ より、$h\to 0$ のとき $k$ は $\|h\|$ の定数倍程度の大きさに収まる（$k = O(\|h\|)$）ため、$o(\|k\|) = o(\|h\|)$ となります。$\|k\|\le C\|h\|$（ある定数 $C$ について）と評価できるため、$\|k\|\to 0$ で $\|k\|$ より速く0に収束する量である $o(\|k\|)$ は、$\|h\|$ についても同じ速さで0に収束する量、すなわち $o(\|h\|)$ として扱えます。以上をまとめると、
+$$k(h)=Ph+r_f(h),\qquad g(y+k)=g(y)+Qk+r_g(k)$$
 
-$$g(f(x+h)) = g(f(x)) + Jg(f(x))\cdot Jf(x)\,h + o(\|h\|)$$
+と書けて、$h\to0$ で $\dfrac{\|r_f(h)\|}{\|h\|}\to0$、$k\to0$ で $\dfrac{\|r_g(k)\|}{\|k\|}\to0$ です。
 
-が得られ、これは合成関数 $g\circ f$ が $x$ で全微分可能であり、そのヤコビ行列が $J(g\circ f)(x) = Jg(f(x)) \cdot Jf(x)$ という評価点付きの形で線形写像の合成に一致することを示しています。$o(\|h\|)$ の項が実際に $o(\|h\|)$ になることの厳密な評価は煩雑になるため、ここでは証明の概略にとどめます。
+$f(x+h)=y+k(h)$ なので、$g$ の式で $k=k(h)$ とすると、行列の積の分配法則より
 
-具体例として、先ほどの $f(x,y) = (x^2y,\ x+y)$ に対し、$g(u,v) = (u+v^2,\ uv)$（$g: \mathbb{R}^2 \to \mathbb{R}^2$）を考えます。各成分の偏微分は $\dfrac{\partial g_1}{\partial u}=1$、$\dfrac{\partial g_1}{\partial v}=2v$、$\dfrac{\partial g_2}{\partial u}=v$、$\dfrac{\partial g_2}{\partial v}=u$ なので、ヤコビ行列は
+$$
+\begin{aligned}
+g(f(x+h))&=g(y)+Q\bigl(Ph+r_f(h)\bigr)+r_g(k(h))\\
+&=g(f(x))+QPh+R(h)
+\end{aligned}
+$$
+
+となります。ここで $R(h)=Q\,r_f(h)+r_g(k(h))$ です。示すことは $\dfrac{\|R(h)\|}{\|h\|}\to0$ です。これが示せれば、$g\circ f$ は $x$ で全微分可能で、そのヤコビ行列は $QP$ です。
+
+$R(h)$ の第 $1$ 項 $Q\,r_f(h)$ を評価します。「偏微分と全微分」の節の行列による長さの評価から $\|Q\,r_f(h)\|\le C_Q\|r_f(h)\|$ なので、
+
+$$\frac{\|Q\,r_f(h)\|}{\|h\|}\le C_Q\,\frac{\|r_f(h)\|}{\|h\|}\to0$$
+
+です。
+
+次に、$k(h)$ の大きさを評価します。$\dfrac{\|r_f(h)\|}{\|h\|}\to0$ なので、ある $\delta>0$ があって、$0<\|h\|<\delta$ ならば $\|r_f(h)\|\le\|h\|$ です。このとき
+
+$$\|k(h)\|\le\|Ph\|+\|r_f(h)\|\le C_P\|h\|+\|h\|=(C_P+1)\|h\|$$
+
+です。この評価が成り立つのは $0<\|h\|<\delta$ の範囲です。特に、$h\to0$ のとき $k(h)\to0$ です。
+
+$R(h)$ の第 $2$ 項 $r_g(k(h))$ を評価します。$h\neq0$ でも $k(h)=0$ となることがあるので、$\|k\|$ で割る式はそのままでは使えません。そこで
+
+$$\varepsilon_g(k)=\begin{cases}\dfrac{\|r_g(k)\|}{\|k\|} & (k\neq0)\\ 0 & (k=0)\end{cases}$$
+
+とおきます。$g$ の式で $k=0$ とすると $r_g(0)=0$ なので、すべての $k$ で $\|r_g(k)\|=\varepsilon_g(k)\,\|k\|$ が成り立ちます。この書き方なら、$k(h)=0$ となる場合も区別せずに扱えます。$0<\|h\|<\delta$ ならば、$k(h)$ の大きさの評価より
+
+$$\frac{\|r_g(k(h))\|}{\|h\|}=\varepsilon_g(k(h))\,\frac{\|k(h)\|}{\|h\|}\le(C_P+1)\,\varepsilon_g(k(h))$$
+
+です。$h\to0$ のとき $k(h)\to0$ です。$\varepsilon_g(k)$ は $k\to0$ で $0$ に近づき、$\varepsilon_g(0)=0$ なので、$\varepsilon_g(k(h))\to0$ です。よって右辺は $0$ に近づきます。
+
+以上の $2$ つの評価から、
+
+$$\frac{\|R(h)\|}{\|h\|}\le\frac{\|Q\,r_f(h)\|}{\|h\|}+\frac{\|r_g(k(h))\|}{\|h\|}\to0$$
+
+です。よって $g\circ f$ は $x$ で全微分可能で、そのヤコビ行列は $QP=Jg(f(x))\,Jf(x)$ です。$\blacksquare$
+
+連鎖律の計算例として、この節の最初の例 $f(x,y) = (x^2y,\ x+y)$ と、$g(u,v) = (u+v^2,\ uv)$（$g: \mathbb{R}^2 \to \mathbb{R}^2$）の合成 $g\circ f$ を考えます。$g$ の成分も多項式なので、$g$ も $C^1$ 級で全微分可能です。各成分の偏微分は $\dfrac{\partial g_1}{\partial u}=1$、$\dfrac{\partial g_1}{\partial v}=2v$、$\dfrac{\partial g_2}{\partial u}=v$、$\dfrac{\partial g_2}{\partial v}=u$ なので、ヤコビ行列は
 
 $$Jg(u,v) = \begin{pmatrix} 1 & 2v \\ v & u \end{pmatrix}$$
 
-です。$f$ の第1成分 $u=x^2y$、第2成分 $v=x+y$ を代入すると、
+です。$f$ の第 $1$ 成分 $u=x^2y$、第 $2$ 成分 $v=x+y$ を代入すると、
 
 $$Jg(f(x,y)) = \begin{pmatrix} 1 & 2(x+y) \\ x+y & x^2y \end{pmatrix}$$
 
-となるので、連鎖律 $J(g\circ f)(x,y) = Jg(f(x,y)) \cdot Jf(x,y)$ に先ほど求めた $Jf(x,y) = \begin{pmatrix} 2xy & x^2 \\ 1 & 1 \end{pmatrix}$ を代入して評価点ごとに具体的に計算すると、
+となります。
 
-$$J(g\circ f)(x,y) = \begin{pmatrix} 1 & 2(x+y) \\ x+y & x^2y \end{pmatrix}\begin{pmatrix} 2xy & x^2 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 2xy+2x+2y & x^2+2x+2y \\ 3x^2y+2xy^2 & x^3+2x^2y \end{pmatrix}$$
+連鎖律より、$J(g\circ f)(x,y)=Jg(f(x,y))\,Jf(x,y)$ です。右辺の $2$ つの行列を掛けます。
 
-となります。実際 $g(f(x,y)) = \bigl(x^2y+(x+y)^2,\ x^2y(x+y)\bigr) = (x^2y+x^2+2xy+y^2,\ x^3y+x^2y^2)$ を直接偏微分しても同じ結果が得られ、連鎖律が成り立っていることが確認できます。
+$$J(g\circ f)(x,y) = \begin{pmatrix} 1 & 2(x+y) \\ x+y & x^2y \end{pmatrix}\begin{pmatrix} 2xy & x^2 \\ 1 & 1 \end{pmatrix}$$
 
-なお、行列の積は一般に非可換（$AB \neq BA$）でしたが、ここでの積の順序 $Jg \cdot Jf$ は関数合成の順序 $g \circ f$ に対応しており、順序を入れ替えた $Jf \cdot Jg$（あるいは $J(f\circ g)$）とは一般に異なります。
+積の各成分は、次のとおりです。
 
----
+$$
+\begin{aligned}
+(1,1)\text{ 成分} &: 1\cdot 2xy+2(x+y)\cdot 1=2xy+2x+2y\\
+(1,2)\text{ 成分} &: 1\cdot x^2+2(x+y)\cdot 1=x^2+2x+2y\\
+(2,1)\text{ 成分} &: (x+y)\cdot 2xy+x^2y\cdot 1=3x^2y+2xy^2\\
+(2,2)\text{ 成分} &: (x+y)\cdot x^2+x^2y\cdot 1=x^3+2x^2y
+\end{aligned}
+$$
 
-## さらに一般の空間での微分
+よって
 
-ベクトルや行列にとどまらず、無限次元の空間の間の写像にも微分の概念は拡張できます。完備性（コーシー列が必ず収束するという性質）を持つノルム空間（ベクトルの大きさを測る量であるノルムを備えたベクトル空間）を**バナッハ空間**といいます。無限次元の関数空間（例えば連続関数全体の空間）や、有限次元の $\mathbb{R}^n$ 自身も、適切なノルムを入れればいずれもバナッハ空間の例になります。
+$$J(g\circ f)(x,y) = \begin{pmatrix} 2xy+2x+2y & x^2+2x+2y \\ 3x^2y+2xy^2 & x^3+2x^2y \end{pmatrix}$$
 
-バナッハ空間 $X, Y$ 上の写像 $F: X \to Y$ が $x_0$ で**フレシェ微分可能**であるとは、**有界線形写像** $A: X \to Y$ が存在して
+です。
 
-$$\lim_{\|h\|\to 0} \frac{\|F(x_0+h) - F(x_0) - Ah\|}{\|h\|} = 0$$
+直接計算しても確かめられます。合成した写像は
 
-が成り立つことです。ここで有界線形写像とは、ある定数 $C > 0$ が存在して任意の $h$ に対し $\|Ah\| \le C\|h\|$ を満たす線形写像のことです。この $A$ をフレシェ微分といいます。
+$$g(f(x,y)) = \bigl(x^2y+(x+y)^2,\ x^2y(x+y)\bigr) = (x^2y+x^2+2xy+y^2,\ x^3y+x^2y^2)$$
 
-$n$ 変数関数のヤコビ行列による微分は、この一般的な定義の特別な場合にあたります。実際、$X = \mathbb{R}^n$、$Y = \mathbb{R}^m$ として標準的な内積・ノルムを入れた場合、有界線形写像はすべて行列で表され、$A$ はヤコビ行列 $Jf$ に一致します。
+です。第 $1$ 成分を $x$、$y$ で偏微分すると $2xy+2x+2y$、$x^2+2x+2y$ です。第 $2$ 成分を $x$、$y$ で偏微分すると $3x^2y+2xy^2$、$x^3+2x^2y$ です。これらを並べた行列は、連鎖律で求めた $J(g\circ f)(x,y)$ と一致します。
 
-**参考文献**：Spivak, M. (1965). *Calculus on Manifolds*. Benjamin.
+> [!IMPORTANT]
+> 全微分可能な写像の合成は全微分可能であり、そのヤコビ行列は、それぞれのヤコビ行列を対応する点で求めて掛けた積 $Jg(f(x))\,Jf(x)$ になる。
+
+**参考文献**：Spivak, M. (1965). *Calculus on Manifolds*. W. A. Benjamin.（連鎖律（Theorem 2-2）、偏微分が連続なら全微分可能であること（Theorem 2-8））
+
+> [!TIP]
+> 全微分可能性の定義は、ベクトルの長さ $\|h\|$ と、$h$ に比例する近似 $Ah$ が意味を持てば書ける形をしています。そのため、関数を要素とする無限次元の空間の間の写像にも、同じ形で拡張できます。これを**フレシェ微分**といいます。ヤコビ行列による全微分可能性は、フレシェ微分の $\mathbb{R}^n$ から $\mathbb{R}^m$ への場合にあたります。\
+> **参考文献**：Dieudonné, J. (1960). *Foundations of Modern Analysis*. Academic Press.（第 $8$ 章）
 
 ---
 
 ## まとめ
 
-微分可能性は極限として厳密に定義され、微分可能ならば連続であることは差分商の極限の積として証明できます。逆は成り立たず、$f(x)=|x|$ が $x=0$ で連続だが微分不可能な最も基本的な反例（左右の微分係数が一致しない）で、ワイエルシュトラス関数はさらに極端な「至る所連続・至る所微分不可能」な例です。
+微分可能ならば連続であることは、ε-δ論法の定義から連続性の $\delta$ を具体的に作って証明できます。逆は成り立ちません。$f(x)=|x|$ は $x=0$ で連続ですが、差分商が $h>0$ で $1$、$h<0$ で $-1$ をとるため、微分可能ではありません。
 
-多変数関数では、すべての偏微分が存在していても連続であるとは限らず（$f(x,y)=xy/(x^2+y^2)$ が反例）、偏微分だけでは不十分です。より強い条件である全微分可能性のもとでは、線形写像 $A$ の各成分が偏微分に一致することが示され、ヤコビ行列による一般化と連鎖律 $J(g\circ f)(x) = Jg(f(x)) \cdot Jf(x)$ が意味を持ちます。
-
-これらの議論はさらに、無限次元のバナッハ空間の間の写像に対するフレシェ微分へと一般化されます。$X=\mathbb{R}^n, Y=\mathbb{R}^m$ の場合には有界線形写像がヤコビ行列に一致し、多変数の議論と整合します。
+多変数関数では、すべての偏微分が存在しても連続とは限りません（$f(x,y)=xy/(x^2+y^2)$ が反例）。より強い条件である全微分可能性のもとでは、$f$ は連続で、すべての偏微分が存在し、行列 $A$ の各成分が偏微分に一致します。偏微分が連続な $C^1$ 級の関数は全微分可能であり、ヤコビ行列を用いた連鎖律 $J(g\circ f)(x) = Jg(f(x))\,Jf(x)$ が成り立ちます。
 
 ---
 
