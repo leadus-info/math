@@ -33,6 +33,9 @@ $$f'(x_0) = \lim_{h \to 0} \frac{f(x_0+h) - f(x_0)}{h}$$
 
 極限の中の分数 $\dfrac{f(x_0+h) - f(x_0)}{h}$ を**差分商**といいます。差分商は、前提記事「微分」で平均変化率と呼んだものと同じです。
 
+> [!NOTE]
+> この記事では、記述を簡単にするため、関数の定義域を $\mathbb{R}$ や $\mathbb{R}^n$ 全体としています。しかし、微分可能性や連続性は、その点の近くでの値だけで決まります。そのため、$x_0$ を含むある開区間で定義された関数にも、$\delta$ をその開区間に収まるまで小さくとれば、この記事の定義と定理がそのまま当てはまります。例えば、$x_0>0$ での $\sqrt{x}$ や $\ln x$ がそうです。多変数の全微分可能性と連鎖律についても同じです。
+
 **定理**：$f$ が $x_0$ で微分可能ならば、$f$ は $x_0$ で連続である。
 
 前提記事「微分」では、極限の積の性質を使ってこの定理を示しました。ここではε-δ論法の定義だけから、連続性の $\delta$ を具体的に作ります。
@@ -107,7 +110,7 @@ $$2=|1-(-1)|\le|1-L|+|L-(-1)|=|1-L|+|-1-L|<1+1=2$$
 
 ---
 
-## 偏微分と全微分
+## 偏微分
 
 $1$ 変数の微分を、複数の変数を持つ関数 $f: \mathbb{R}^n \to \mathbb{R}$ に一般化します。$\mathbb{R}^n$ の点を $x=(x_1,\ldots,x_n)$ と書きます。第 $i$ 成分だけが $1$ で、他の成分が $0$ のベクトルを $e_i$ と書きます。
 
@@ -121,7 +124,16 @@ $$\frac{\partial f}{\partial x_i}(x) = \lim_{t\to 0} \frac{f(x + te_i) - f(x)}{t
 
 $$\frac{\partial f}{\partial x}(0,0) = \lim_{t\to 0}\frac{f(t,0)-f(0,0)}{t} = \lim_{t\to 0}\frac{0}{t} = 0$$
 
-となり、同様に $\dfrac{\partial f}{\partial y}(0,0) = 0$ も存在します。しかし $y=x$ に沿って原点に近づくと $f(x,x) = \dfrac{x^2}{2x^2} = \dfrac{1}{2}$（$x\neq 0$）となり、$f(0,0)=0$ に収束しません。よって $f$ は原点で連続ではありません。このように、偏微分が存在するだけでは、$1$ 変数の微分可能性に代わる条件としては弱すぎます。そこで、より強い条件として全微分可能性を考えます。
+となり、同様に $\dfrac{\partial f}{\partial y}(0,0) = 0$ も存在します。しかし $y=x$ に沿って原点に近づくと $f(x,x) = \dfrac{x^2}{2x^2} = \dfrac{1}{2}$（$x\neq 0$）となり、$f(0,0)=0$ に収束しません。よって $f$ は原点で連続ではありません。
+
+> [!IMPORTANT]
+> すべての偏微分が存在しても、関数が連続とは限らない。偏微分の存在は、$1$ 変数の微分可能性に代わる条件としては弱すぎる。
+
+---
+
+## 全微分可能性
+
+偏微分の存在よりも強い条件として、全微分可能性を考えます。
 
 $1$ 変数の微分可能性の定義は差分商、つまり $h$ で割る形をしています。多変数では $h$ がベクトルになり、ベクトルでは割れないので、この形のままでは持ち込めません。
 
@@ -159,7 +171,7 @@ $$|f(x+h)-f(x)|=|Ah+r(h)|\le|Ah|+|r(h)|<(C_A+1)\|h\|$$
 
 です。あとは「微分可能性と連続性」の節の証明と同じく、任意の $\varepsilon>0$ に対して $\delta=\min\left\{\delta_1,\ \dfrac{\varepsilon}{C_A+1}\right\}$ ととれば、$\|h\|<\delta$ ならば $|f(x+h)-f(x)|<\varepsilon$ となります。$\blacksquare$
 
-これは、$1$ 変数の「微分可能ならば連続」に対応する定理です。したがって、上の反例の関数 $\dfrac{xy}{x^2+y^2}$ は原点で連続でないので、原点で全微分可能でもありません。
+これは、$1$ 変数の「微分可能ならば連続」に対応する定理です。したがって、「偏微分」の節の反例の関数 $\dfrac{xy}{x^2+y^2}$ は原点で連続でないので、原点で全微分可能でもありません。
 
 **定理**：$f$ が点 $x$ で全微分可能ならば、すべての偏微分 $\dfrac{\partial f}{\partial x_i}(x)$ が存在し、$A$ の第 $i$ 成分 $a_i$ に一致する。
 
@@ -181,25 +193,40 @@ $$A=\left(\frac{\partial f}{\partial x_1}(x)\ \cdots\ \frac{\partial f}{\partial
 
 としてただ $1$ つに定まります。
 
-逆に、偏微分がすべて存在するだけでは、全微分可能とは限りません。上の反例の関数 $\dfrac{xy}{x^2+y^2}$ は、原点で偏微分がすべて存在しますが、全微分可能ではありません。全微分可能であることを確かめるには、次の十分条件が使えます。
+> [!IMPORTANT]
+> 全微分可能ならば、$1$ 変数の微分可能性と同じく連続であり、近似に使う行列 $A$ は偏微分を並べたものとしてただ $1$ つに定まる。
 
-$f$ の偏微分 $\dfrac{\partial f}{\partial x_1},\ldots,\dfrac{\partial f}{\partial x_n}$ がすべて $\mathbb{R}^n$ 全体で存在して連続なとき、$f$ は **$C^1$ 級** であるといいます。
+---
 
-**定理**：$C^1$ 級の関数 $f:\mathbb{R}^n\to\mathbb{R}$ は、すべての点で全微分可能である。
+## $C^1$ 級と全微分可能性
 
-**証明**：点 $x$ をとり、$A=\left(\dfrac{\partial f}{\partial x_1}(x)\ \cdots\ \dfrac{\partial f}{\partial x_n}(x)\right)$、$r(h)=f(x+h)-f(x)-Ah$ とおきます。示すことは $\dfrac{|r(h)|}{\|h\|}\to0$ です。
+全微分可能であることを確かめるための十分条件を示します。
+
+$\mathbb{R}^n$ の部分集合 $U$ が次を満たすとき、$U$ を**開集合**といいます。$U$ のどの点 $x$ についても、ある $\rho>0$ があって、$\|q-x\|<\rho$ を満たす点 $q$ がすべて $U$ に入ります。$\mathbb{R}^n$ 全体は、どの $\rho>0$ をとってもこの条件を満たすので、開集合です。
+
+開集合 $U$ のすべての点で、$f$ の偏微分 $\dfrac{\partial f}{\partial x_1},\ldots,\dfrac{\partial f}{\partial x_n}$ がすべて存在して連続なとき、$f$ は $U$ 上で **$C^1$ 級** であるといいます。
+
+**定理**：$f$ が開集合 $U$ 上で $C^1$ 級ならば、$f$ は $U$ の各点で全微分可能である。
+
+**証明**：点 $x\in U$ をとり、開集合の定義の $\rho>0$ をとります。$A=\left(\dfrac{\partial f}{\partial x_1}(x)\ \cdots\ \dfrac{\partial f}{\partial x_n}(x)\right)$、$r(h)=f(x+h)-f(x)-Ah$ とおきます。示すことは $\dfrac{|r(h)|}{\|h\|}\to0$ です。以下では $0<\|h\|<\rho$ とします。
 
 $x$ から $x+h$ へ、座標を $1$ つずつ動かして進みます。$p_0=x$、$p_j=p_{j-1}+h_je_j$（$j=1,\ldots,n$）とおくと $p_n=x+h$ なので、
 
 $$f(x+h)-f(x)=\sum_{j=1}^n\bigl(f(p_j)-f(p_{j-1})\bigr)$$
 
-です。
+です。$p_{j-1}+se_j-x=(h_1,\ldots,h_{j-1},s,0,\ldots,0)$ なので、$s$ が $0$ と $h_j$ の間にあれば $\|p_{j-1}+se_j-x\|\le\|h\|<\rho$ で、点 $p_{j-1}+se_j$ は $U$ に入ります。
 
-$p_{j-1}$ と $p_j$ は第 $j$ 成分だけが違います。そこで $1$ 変数の関数 $\varphi_j(s)=f(p_{j-1}+se_j)$ を考えると、$f(p_j)-f(p_{j-1})=\varphi_j(h_j)-\varphi_j(0)$ です。偏微分の定義より、$\varphi_j$ はすべての $s$ で微分可能で、$\varphi_j'(s)=\dfrac{\partial f}{\partial x_j}(p_{j-1}+se_j)$ です。微分可能な関数は連続なので、$0$ と $h_j$ を両端とする区間で、$\varphi_j$ に前提記事「微分の応用」の平均値の定理が使えます。$h_j\neq0$ のとき、$0$ と $h_j$ の間のある $c_j$ について
+$p_{j-1}$ と $p_j$ は第 $j$ 成分だけが違います。そこで $1$ 変数の関数 $\varphi_j(s)=f(p_{j-1}+se_j)$ を考えます。$f(p_j)-f(p_{j-1})=\varphi_j(h_j)-\varphi_j(0)$ です。$\varphi_j$ の差分商は
+
+$$\frac{\varphi_j(s+t)-\varphi_j(s)}{t}=\frac{f\bigl((p_{j-1}+se_j)+te_j\bigr)-f(p_{j-1}+se_j)}{t}$$
+
+です。右辺は、点 $p_{j-1}+se_j$ での $x_j$ についての偏微分の定義に現れる分数です。$s$ が $0$ と $h_j$ の間にあれば、この点は $U$ に入るので、$C^1$ 級の仮定からこの偏微分が存在します。よって $\varphi_j$ はその $s$ で微分可能で、$\varphi_j'(s)=\dfrac{\partial f}{\partial x_j}(p_{j-1}+se_j)$ です。
+
+平均値の定理を使うには、$0$ と $h_j$ を両端とする閉区間で $\varphi_j$ が連続で、その内側の開区間で微分可能であればよいです。$\varphi_j$ はこの閉区間のすべての点で微分可能で、微分可能な関数は連続なので、どちらの仮定も満たされます。よって前提記事「微分の応用」の平均値の定理より、$h_j\neq0$ のとき、$0$ と $h_j$ の間のある $c_j$ について
 
 $$\varphi_j(h_j)-\varphi_j(0)=\varphi_j'(c_j)\,h_j$$
 
-です。$q_j=p_{j-1}+c_je_j$ とおくと、これは $f(p_j)-f(p_{j-1})=\dfrac{\partial f}{\partial x_j}(q_j)\,h_j$ と書けます。$h_j=0$ のときは $q_j=p_{j-1}$ とすれば、両辺が $0$ となって同じ式が成り立ちます。
+です。$q_j=p_{j-1}+c_je_j$ とおくと、これは $f(p_j)-f(p_{j-1})=\dfrac{\partial f}{\partial x_j}(q_j)\,h_j$ と書けます。$h_j=0$ のときは $c_j=0$、つまり $q_j=p_{j-1}$ とすれば、両辺が $0$ となって同じ式が成り立ちます。
 
 これを $r(h)$ に代入すると
 
@@ -210,24 +237,26 @@ r(h)&=\sum_{j=1}^n\frac{\partial f}{\partial x_j}(q_j)\,h_j-\sum_{j=1}^n\frac{\p
 \end{aligned}
 $$
 
-です。各 $j$ で $|h_j|\le\|h\|$ なので、$h\neq0$ のとき
+です。各 $j$ で $|h_j|\le\|h\|$ なので、
 
 $$\frac{|r(h)|}{\|h\|}\le\sum_{j=1}^n\left|\frac{\partial f}{\partial x_j}(q_j)-\frac{\partial f}{\partial x_j}(x)\right|$$
 
 です。
 
-$q_j-x=(h_1,\ldots,h_{j-1},c_j,0,\ldots,0)$ で $|c_j|\le|h_j|$ なので、$\|q_j-x\|\le\|h\|$ です。任意の $\varepsilon>0$ をとります。偏微分 $\dfrac{\partial f}{\partial x_j}$ は $x$ で連続なので、ある $\delta_j>0$ があって、$\|q-x\|<\delta_j$ ならば $\left|\dfrac{\partial f}{\partial x_j}(q)-\dfrac{\partial f}{\partial x_j}(x)\right|<\dfrac{\varepsilon}{n}$ です。$\delta=\min\{\delta_1,\ldots,\delta_n\}$ とすると、$0<\|h\|<\delta$ ならば $\|q_j-x\|<\delta_j$ なので、右辺の和は $\varepsilon$ より小さくなります。よって $\dfrac{|r(h)|}{\|h\|}\to0$ であり、$f$ は $x$ で全微分可能です。$\blacksquare$
+$q_j=p_{j-1}+c_je_j$ なので、$p_{j-1}+se_j-x$ の式で $s=c_j$ とすると $q_j-x=(h_1,\ldots,h_{j-1},c_j,0,\ldots,0)$ です。$|c_j|\le|h_j|$ なので $\|q_j-x\|\le\|h\|$ です。
+
+任意の $\varepsilon>0$ をとります。偏微分 $\dfrac{\partial f}{\partial x_j}$ は $x$ で連続なので、ある $\delta_j>0$ があって、$\|q-x\|<\delta_j$ ならば $\left|\dfrac{\partial f}{\partial x_j}(q)-\dfrac{\partial f}{\partial x_j}(x)\right|<\dfrac{\varepsilon}{n}$ です。$\delta=\min\{\rho,\delta_1,\ldots,\delta_n\}$ とします。$0<\|h\|<\delta$ ならば $\|q_j-x\|\le\|h\|<\delta_j$ です。そのため、$\dfrac{|r(h)|}{\|h\|}$ を上から抑えた和 $\sum_{j=1}^n\left|\dfrac{\partial f}{\partial x_j}(q_j)-\dfrac{\partial f}{\partial x_j}(x)\right|$ は、$\dfrac{\varepsilon}{n}$ 未満の項 $n$ 個の和です。よってこの和は $\varepsilon$ より小さく、$\dfrac{|r(h)|}{\|h\|}<\varepsilon$ です。したがって $\dfrac{|r(h)|}{\|h\|}\to0$ であり、$f$ は $x$ で全微分可能です。$\blacksquare$
 
 > [!IMPORTANT]
-> 全微分可能ならば、連続であり、すべての偏微分が存在する。偏微分が存在するだけではどちらも保証されないが、偏微分が連続（$C^1$ 級）なら全微分可能である。
+> 開集合上で偏微分がすべて存在して連続（$C^1$ 級）ならば、その各点で全微分可能である。
 
 ---
 
-## ヤコビ行列と連鎖律
+## ヤコビ行列
 
 ここまでは、値が $1$ つの数である関数 $f:\mathbb{R}^n\to\mathbb{R}$ を考えました。次に、値がベクトルである関数 $f:\mathbb{R}^n\to\mathbb{R}^m$ を考えます。$f$ を成分で $f=(f_1,\ldots,f_m)$ と書きます。各 $f_i$ は $\mathbb{R}^n$ から $\mathbb{R}$ への関数です。
 
-$f$ が点 $x$ で全微分可能であることは、「偏微分と全微分」の節の定義で $A$ を $m\times n$ 行列に、$r(h)$ を $\mathbb{R}^m$ のベクトルに替えて、
+$f$ が点 $x$ で全微分可能であることは、「全微分可能性」の節の定義で $A$ を $m\times n$ 行列に、$r(h)$ を $\mathbb{R}^m$ のベクトルに替えて、
 
 $$f(x+h)=f(x)+Ah+r(h),\qquad \lim_{h\to0}\frac{\|r(h)\|}{\|h\|}=0$$
 
@@ -235,17 +264,26 @@ $$f(x+h)=f(x)+Ah+r(h),\qquad \lim_{h\to0}\frac{\|r(h)\|}{\|h\|}=0$$
 
 $r(h)$ の第 $i$ 成分を $r_i(h)$、$A$ の第 $i$ 行を $A_i$ とすると、この式の第 $i$ 成分は $f_i(x+h)=f_i(x)+A_ih+r_i(h)$ です。各 $|r_i(h)|$ は $\|r(h)\|$ 以下です。また、$\|r(h)\|$ は $|r_1(h)|+\cdots+|r_m(h)|$ 以下です。したがって、$\dfrac{\|r(h)\|}{\|h\|}\to0$ は、すべての $i$ について $\dfrac{|r_i(h)|}{\|h\|}\to0$ となることと同じ条件です。つまり、$f$ が全微分可能であることと、各成分 $f_i$ が全微分可能であることは同値です。
 
-各 $f_i$ に「偏微分と全微分」の節の定理（全微分可能ならば偏微分が存在して $A$ の成分に一致する）を適用すると、$A$ の第 $i$ 行は $\left(\dfrac{\partial f_i}{\partial x_1}(x)\ \cdots\ \dfrac{\partial f_i}{\partial x_n}(x)\right)$ です。よって $A$ は、$(i,j)$ 成分が $\dfrac{\partial f_i}{\partial x_j}(x)$ の $m\times n$ 行列です。この行列を、$f$ の点 $x$ における**ヤコビ行列**といい、$Jf(x)$ と書きます。
+各 $f_i$ に「全微分可能性」の節の定理（全微分可能ならば偏微分が存在して $A$ の成分に一致する）を適用すると、$A$ の第 $i$ 行は $\left(\dfrac{\partial f_i}{\partial x_1}(x)\ \cdots\ \dfrac{\partial f_i}{\partial x_n}(x)\right)$ です。よって $A$ は、$(i,j)$ 成分が $\dfrac{\partial f_i}{\partial x_j}(x)$ の $m\times n$ 行列です。この行列を、$f$ の点 $x$ における**ヤコビ行列**といい、$Jf(x)$ と書きます。
 
 $$Jf(x)=\begin{pmatrix}\dfrac{\partial f_1}{\partial x_1}(x) & \cdots & \dfrac{\partial f_1}{\partial x_n}(x)\\ \vdots & & \vdots\\ \dfrac{\partial f_m}{\partial x_1}(x) & \cdots & \dfrac{\partial f_m}{\partial x_n}(x)\end{pmatrix}$$
 
-行は成分 $f_i$ に、列は変数 $x_j$ に対応します。また、各成分 $f_i$ が $C^1$ 級なら、「偏微分と全微分」の節の定理より各 $f_i$ は全微分可能なので、$f$ も全微分可能です。
+行は成分 $f_i$ に、列は変数 $x_j$ に対応します。
 
-具体例として $f(x,y) = (x^2y,\ x+y)$（$f: \mathbb{R}^2 \to \mathbb{R}^2$）を考えます。各成分は多項式で、その偏微分も多項式なので連続です。よって $f$ は $C^1$ 級で、全微分可能です。各成分の偏微分は $\dfrac{\partial f_1}{\partial x}=2xy$、$\dfrac{\partial f_1}{\partial y}=x^2$、$\dfrac{\partial f_2}{\partial x}=1$、$\dfrac{\partial f_2}{\partial y}=1$ なので、ヤコビ行列は
+また、各成分 $f_i$ が $C^1$ 級なら、「$C^1$ 級と全微分可能性」の節の定理（$C^1$ 級なら全微分可能）より各 $f_i$ は全微分可能です。上で見たとおり、$f$ の全微分可能性は各成分の全微分可能性と同値なので、$f$ も全微分可能です。
+
+具体例として $f(x,y) = (x^2y,\ x+y)$（$f: \mathbb{R}^2 \to \mathbb{R}^2$）を考えます。各成分は多項式で、その偏微分も多項式なので連続です。よって $f$ は $\mathbb{R}^2$ 上で $C^1$ 級で、全微分可能です。各成分の偏微分は $\dfrac{\partial f_1}{\partial x}=2xy$、$\dfrac{\partial f_1}{\partial y}=x^2$、$\dfrac{\partial f_2}{\partial x}=1$、$\dfrac{\partial f_2}{\partial y}=1$ なので、ヤコビ行列は
 
 $$Jf(x,y) = \begin{pmatrix} 2xy & x^2 \\ 1 & 1 \end{pmatrix}$$
 
 です。
+
+> [!IMPORTANT]
+> $f:\mathbb{R}^n\to\mathbb{R}^m$ が全微分可能なとき、近似に使う行列 $A$ は、偏微分を並べたヤコビ行列 $Jf(x)$ である。
+
+---
+
+## 連鎖律
 
 全微分可能な写像を合成すると、合成した写像のヤコビ行列は、それぞれのヤコビ行列の積になります。
 
@@ -274,7 +312,7 @@ $$
 
 となります。ここで $R(h)=Q\,r_f(h)+r_g(k(h))$ です。示すことは $\dfrac{\|R(h)\|}{\|h\|}\to0$ です。これが示せれば、$g\circ f$ は $x$ で全微分可能で、そのヤコビ行列は $QP$ です。
 
-$R(h)$ の第 $1$ 項 $Q\,r_f(h)$ を評価します。「偏微分と全微分」の節の行列による長さの評価から $\|Q\,r_f(h)\|\le C_Q\|r_f(h)\|$ なので、
+$R(h)$ の第 $1$ 項 $Q\,r_f(h)$ を評価します。「全微分可能性」の節の行列による長さの評価から $\|Q\,r_f(h)\|\le C_Q\|r_f(h)\|$ なので、
 
 $$\frac{\|Q\,r_f(h)\|}{\|h\|}\le C_Q\,\frac{\|r_f(h)\|}{\|h\|}\to0$$
 
@@ -302,7 +340,7 @@ $$\frac{\|R(h)\|}{\|h\|}\le\frac{\|Q\,r_f(h)\|}{\|h\|}+\frac{\|r_g(k(h))\|}{\|h\
 
 です。よって $g\circ f$ は $x$ で全微分可能で、そのヤコビ行列は $QP=Jg(f(x))\,Jf(x)$ です。$\blacksquare$
 
-連鎖律の計算例として、この節の最初の例 $f(x,y) = (x^2y,\ x+y)$ と、$g(u,v) = (u+v^2,\ uv)$（$g: \mathbb{R}^2 \to \mathbb{R}^2$）の合成 $g\circ f$ を考えます。$g$ の成分も多項式なので、$g$ も $C^1$ 級で全微分可能です。各成分の偏微分は $\dfrac{\partial g_1}{\partial u}=1$、$\dfrac{\partial g_1}{\partial v}=2v$、$\dfrac{\partial g_2}{\partial u}=v$、$\dfrac{\partial g_2}{\partial v}=u$ なので、ヤコビ行列は
+連鎖律の計算例として、「ヤコビ行列」の節の例 $f(x,y) = (x^2y,\ x+y)$ と、$g(u,v) = (u+v^2,\ uv)$（$g: \mathbb{R}^2 \to \mathbb{R}^2$）の合成 $g\circ f$ を考えます。$g$ の成分も多項式なので、$g$ も $\mathbb{R}^2$ 上で $C^1$ 級で全微分可能です。各成分の偏微分は $\dfrac{\partial g_1}{\partial u}=1$、$\dfrac{\partial g_1}{\partial v}=2v$、$\dfrac{\partial g_2}{\partial u}=v$、$\dfrac{\partial g_2}{\partial v}=u$ なので、ヤコビ行列は
 
 $$Jg(u,v) = \begin{pmatrix} 1 & 2v \\ v & u \end{pmatrix}$$
 
@@ -345,7 +383,7 @@ $$g(f(x,y)) = \bigl(x^2y+(x+y)^2,\ x^2y(x+y)\bigr) = (x^2y+x^2+2xy+y^2,\ x^3y+x^
 **参考文献**：Spivak, M. (1965). *Calculus on Manifolds*. W. A. Benjamin.（連鎖律（Theorem 2-2）、偏微分が連続なら全微分可能であること（Theorem 2-8））
 
 > [!TIP]
-> 全微分可能性の定義は、ベクトルの長さ $\|h\|$ と、$h$ に比例する近似 $Ah$ が意味を持てば書ける形をしています。そのため、関数を要素とする無限次元の空間の間の写像にも、同じ形で拡張できます。これを**フレシェ微分**といいます。ヤコビ行列による全微分可能性は、フレシェ微分の $\mathbb{R}^n$ から $\mathbb{R}^m$ への場合にあたります。\
+> 全微分可能性の定義で使った近似 $Ah$ は、$h$ について線形です。つまり $A(h+h')=Ah+Ah'$、$A(ch)=c\,Ah$ を満たします。この定義は、ベクトルの長さ $\|h\|$ と、$h$ について線形な近似 $Ah$ を使って書かれています。そのため、長さが定められた無限次元の空間（例えば関数を要素とする空間）の間の写像にも、同じ形の定義を考えられます。ただし無限次元では、$h$ について線形でも連続とは限らないので、$A$ が連続であることを条件に加えます。こうして定めた微分を**フレシェ微分**といいます。有限次元では、$h$ について線形な写像は行列で表され、「全微分可能性」の節の行列による長さの評価から自動的に連続になります。そのため、ヤコビ行列による全微分可能性は、フレシェ微分の $\mathbb{R}^n$ から $\mathbb{R}^m$ への場合にあたります。\
 > **参考文献**：Dieudonné, J. (1960). *Foundations of Modern Analysis*. Academic Press.（第 $8$ 章）
 
 ---
