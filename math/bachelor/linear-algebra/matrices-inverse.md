@@ -77,7 +77,7 @@ $n=1$ のときは $A=(a)$ で、$\det(A)=a$ です。$a\neq0$ なら $(a)\bigl(
 
 $$A \text{ が正則（逆行列が存在する）} \iff \det(A) \neq 0$$
 
-**2次の場合**：$A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ の余因子は、各成分の行と列を除いた $1$ 次の行列の行列式に $(-1)^{i+j}$ を掛けたもので、$A_{11}=d$、$A_{12}=-c$、$A_{21}=-b$、$A_{22}=a$ です。$i+j$ が奇数になる $A_{12}$ と $A_{21}$ にだけ、負号が付きます。\
+**2次の場合**：$A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ の余因子は、$A_{11}=d$、$A_{12}=-c$、$A_{21}=-b$、$A_{22}=a$ です。符号 $(-1)^{i+j}$ により、$i+j$ が奇数になる $A_{12}$ と $A_{21}$ にだけ負号が付きます。\
 $\mathrm{adj}(A)$ の $(i,j)$ 成分は $A_{ji}$ なので、$\mathrm{adj}(A)=\begin{pmatrix}A_{11}&A_{21}\\A_{12}&A_{22}\end{pmatrix}=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$ です。\
 $\det(A)=ad-bc$ なので、定理より次の公式が得られます。
 
