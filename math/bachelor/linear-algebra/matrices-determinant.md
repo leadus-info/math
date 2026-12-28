@@ -77,7 +77,7 @@ $$\det(\ldots,c\,\boldsymbol a_i,\ldots)=c\det(\ldots,\boldsymbol a_i,\ldots),\q
 
 $$0=\det(\ldots,\boldsymbol x,\ldots,\boldsymbol x,\ldots)+\det(\ldots,\boldsymbol x,\ldots,\boldsymbol y,\ldots)+\det(\ldots,\boldsymbol y,\ldots,\boldsymbol x,\ldots)+\det(\ldots,\boldsymbol y,\ldots,\boldsymbol y,\ldots)$$
 
-右辺の第 $1$ 項と第 $4$ 項は、同じ行を $2$ つもつので $0$ である。よって $\det(\ldots,\boldsymbol y,\ldots,\boldsymbol x,\ldots)=-\det(\ldots,\boldsymbol x,\ldots,\boldsymbol y,\ldots)$ となり、$m$ 次では交代性が成り立つ。この議論が使うのは、$m$ 次の多重線形性と、$m$ 次で同じ行をもつ行列の行列式が $0$ であることだけである。
+右辺の第 $1$ 項と第 $4$ 項は、同じ行を $2$ つもつので $0$ である。よって $\det(\ldots,\boldsymbol y,\ldots,\boldsymbol x,\ldots)=-\det(\ldots,\boldsymbol x,\ldots,\boldsymbol y,\ldots)$ となり、$m$ 次では交代性が成り立つ。
 
 **命題（同じ行）**：$n\ge2$ のとき、同じ行を $2$ つもつ $n$ 次正方行列の行列式は $0$ である。\
 **証明**：$n$ に関する帰納法で示す。$n=2$ では $\det\begin{pmatrix}a&b\\a&b\end{pmatrix}=ab-ba=0$ である。$n\ge3$ とし、$n-1$ 次ではこの命題が成り立つとする。多重線形性は $n-1$ 次でも証明済みなので、上で示したことから、$n-1$ 次では交代性も成り立つ。$A$ の第 $i$ 行と第 $k$ 行（$i<k$）が等しいとする。
@@ -165,7 +165,7 @@ $M=I$ とおくと、$EI=E$ と $\det(I)=1$ より、$\det(E)$ はそれぞれ $
 
 **証明**：第 $1$ 列から第 $n$ 列まで順に処理する。これまでに $0$ でない成分が見つかった列の個数に $1$ を足した数を、$r$ とする。最初は $r=1$ である。
 
-- 第 $j$ 列の第 $r$ 行〜第 $n$ 行に $0$ でない成分があるとき：その成分を含む行を第 $r$ 行と入れ替え、第 $r$ 行をその成分の逆数倍して $1$ にする。続けて、第 $r$ 行以外の各行に第 $r$ 行の定数倍を加え、第 $j$ 列の他の成分をすべて $0$ にする。
+- 第 $j$ 列の第 $r$ 行〜第 $n$ 行に $0$ でない成分があるとき：その成分が第 $r$ 行になければ、その成分を含む行を第 $r$ 行と入れ替える。次に、第 $r$ 行をその成分の逆数倍して $1$ にする。続けて、第 $r$ 行以外の各行に第 $r$ 行の定数倍を加え、第 $j$ 列の他の成分をすべて $0$ にする。
 - 第 $j$ 列の第 $r$ 行〜第 $n$ 行がすべて $0$ のとき：何もせず次の列へ進む。
 
 この手順では、第 $r$ 行以降の行は、処理を終えた列の成分がすべて $0$ のまま保たれる。そのため、第 $r$ 行の定数倍を他の行に加えても、処理を終えた列は崩れない。\
