@@ -47,7 +47,7 @@ $$T(\boldsymbol{u} + \boldsymbol{v}) = T(\boldsymbol{u}) + T(\boldsymbol{v}), \q
 
 **補題**：$\boldsymbol{w}_1, \ldots, \boldsymbol{w}_r$ が線形独立で、$\boldsymbol{v}$ がそれらの線形結合で表せないならば、$\boldsymbol{w}_1, \ldots, \boldsymbol{w}_r, \boldsymbol{v}$ も線形独立である。
 
-**証明**：$a_1\boldsymbol{w}_1 + \cdots + a_r\boldsymbol{w}_r + b\boldsymbol{v} = \boldsymbol{0}$ とします。$b \neq 0$ なら $\boldsymbol{v} = -\frac{1}{b}(a_1\boldsymbol{w}_1 + \cdots + a_r\boldsymbol{w}_r)$ となり、$\boldsymbol{v}$ が線形結合で表せないことに反します。よって $b=0$ で、残る式 $a_1\boldsymbol{w}_1 + \cdots + a_r\boldsymbol{w}_r = \boldsymbol{0}$ と $\boldsymbol{w}_1, \ldots, \boldsymbol{w}_r$ の線形独立性から $a_1 = \cdots = a_r = 0$ です。$\blacksquare$
+**証明**：$a_1\boldsymbol{w}_1 + \cdots + a_r\boldsymbol{w}_r + b\boldsymbol{v} = \boldsymbol{0}$ とします。$b \neq 0$ なら $\boldsymbol{v} = -\frac{1}{b}(a_1\boldsymbol{w}_1 + \cdots + a_r\boldsymbol{w}_r)$ となり、$\boldsymbol{v}$ が線形結合で表せないことに反します。よって $b=0$ で、残る式 $a_1\boldsymbol{w}_1 + \cdots + a_r\boldsymbol{w}_r = \boldsymbol{0}$ と $\boldsymbol{w}_1, \ldots, \boldsymbol{w}_r$ の線形独立性から $a_1 = \cdots = a_r = 0$ です。$\square$
 
 この補題から、次の3つが従います。いずれも「線形結合で表せないベクトルを付け加える」操作をくり返します。付け加えるたびに線形独立な組が1つ大きくなり、$\mathbb{R}^n$ の線形独立な組は最大 $n$ 個なので、この操作は $n$ 回以内に止まります。止まったとき、付け加えられるベクトルはもうないので、それまでの組がすべてを張っています。
 
@@ -59,19 +59,21 @@ $$T(\boldsymbol{u} + \boldsymbol{v}) = T(\boldsymbol{u}) + T(\boldsymbol{v}), \q
 
 ## 表現行列
 
-**定理**：$T: \mathbb{R}^n \to \mathbb{R}^m$ を線形写像、$\boldsymbol{e}_1, \ldots, \boldsymbol{e}_n$ を標準基底（下記）とすると、$A = \begin{pmatrix} T(\boldsymbol{e}_1) & \cdots & T(\boldsymbol{e}_n) \end{pmatrix}$（$m\times n$行列）とおくとき、任意の $\boldsymbol{x} \in \mathbb{R}^n$ について $T(\boldsymbol{x}) = A\boldsymbol{x}$ が成り立つ。
+$T:\mathbb{R}^n\to\mathbb{R}^m$ を線形写像とします。$\boldsymbol{e}_1,\ldots,\boldsymbol{e}_n$ は、前提記事[行列](matrices.md)の基本ベクトルです。$\boldsymbol{e}_i$ は、第 $i$ 成分だけが $1$ で他の成分が $0$ の $\mathbb{R}^n$ のベクトルです。各 $T(\boldsymbol{e}_i)$ は $\mathbb{R}^m$ のベクトルなので、$T(\boldsymbol{e}_i)$ を第 $i$ 列に並べると $m\times n$ 行列ができます。この行列を $A=\begin{pmatrix}T(\boldsymbol{e}_1)&\cdots&T(\boldsymbol{e}_n)\end{pmatrix}$ と書きます。
 
-ここで $\boldsymbol{e}_i$ は、第 $i$ 成分だけが $1$ で他の成分が $0$ のベクトルで、前提記事[行列](matrices.md)の「基本ベクトル」と同じものです。$\boldsymbol{e}_1, \ldots, \boldsymbol{e}_n$ は線形独立で、任意の $\boldsymbol{x}=(x_1,\ldots,x_n)$ を $\boldsymbol{x} = \sum_{i=1}^n x_i \boldsymbol{e}_i$ と表せる（$\mathbb{R}^n$ を張る）ので $\mathbb{R}^n$ の基底であり、これを**標準基底**といいます。前提記事では「行列の各列は基本ベクトルの移った先」であることを例で見ましたが、この定理は、どんな線形写像もそのような行列で表せることを示しています。
+**定理**：任意の $\boldsymbol{x}\in\mathbb{R}^n$ について $T(\boldsymbol{x})=A\boldsymbol{x}$ が成り立つ。
 
-**証明**：$\boldsymbol{x} = (x_1, \ldots, x_n)$ は標準基底を用いて $\boldsymbol{x} = \sum_{i=1}^n x_i \boldsymbol{e}_i$ と書けます。線形写像の2条件（和とスカラー倍の保存）をくり返し使うと、
+**証明**：$\boldsymbol{x}=(x_1,\ldots,x_n)$ は $\boldsymbol{x}=\sum_{i=1}^n x_i\boldsymbol{e}_i$ と書けます。線形写像の $2$ つの条件（和とスカラー倍の保存）をくり返し使うと、
 
 $$T(\boldsymbol{x}) = T\left(\sum_{i=1}^n x_i \boldsymbol{e}_i\right) = \sum_{i=1}^n x_i\, T(\boldsymbol{e}_i)$$
 
-一方、行列とベクトルの積の定義から $A\boldsymbol{x} = \sum_{i=1}^n x_i\, T(\boldsymbol{e}_i)$（$A$ の $i$ 列目が $T(\boldsymbol{e}_i)$ であることによる）なので、$T(\boldsymbol{x}) = A\boldsymbol{x}$。$\blacksquare$
+一方、前提記事[行列](matrices.md)の「行列の列と基本ベクトル」節で見たとおり、$A\boldsymbol{x}$ は $A$ の第 $i$ 列を $x_i$ 倍して足したものです。$A$ の第 $i$ 列は $T(\boldsymbol{e}_i)$ なので、$A\boldsymbol{x}=\sum_{i=1}^n x_i\,T(\boldsymbol{e}_i)=T(\boldsymbol{x})$ です。$\square$
 
-この $A$ を $T$ の**表現行列**といい、$\mathbb{R}^n$ から $\mathbb{R}^m$ への線形写像は必ずある行列で表せます。
+すべての $\boldsymbol{x}$ について $T(\boldsymbol{x})=B\boldsymbol{x}$ となる $m\times n$ 行列 $B$ は、$A$ に限られます。$\boldsymbol{x}=\boldsymbol{e}_j$ とすると、$B\boldsymbol{e}_j=T(\boldsymbol{e}_j)=A\boldsymbol{e}_j$ です。前提記事「行列」より、$B\boldsymbol{e}_j$ は $B$ の第 $j$ 列、$A\boldsymbol{e}_j$ は $A$ の第 $j$ 列です。よって、すべての $j$ で列が一致し、$B=A$ です。
 
-**例**：$T: \mathbb{R}^2 \to \mathbb{R}^2$ が原点を中心とする反時計回りの $\theta$ 回転のとき、表現行列は $\begin{pmatrix}\cos\theta & -\sin\theta \\ \sin\theta & \cos\theta\end{pmatrix}$。
+したがって、$\mathbb{R}^n$ から $\mathbb{R}^m$ へのどの線形写像も、ただ $1$ つの行列で表せます。$\boldsymbol{e}_1,\ldots,\boldsymbol{e}_n$ は $\mathbb{R}^n$ の基底で（前提記事[ベクトル](vectors.md)の「基底と次元」節）、**標準基底**といいます。この $A$ を、$T$ の標準基底に関する**表現行列**といいます。以下では、単に表現行列といいます。
+
+**例**：$T:\mathbb{R}^2\to\mathbb{R}^2$ を、原点を中心とする反時計回りの $\theta$ 回転とします。任意の $\boldsymbol{u},\boldsymbol{v}\in\mathbb{R}^2$ と $c\in\mathbb{R}$ について、$\boldsymbol{0}$・$\boldsymbol{u}$・$\boldsymbol{u}+\boldsymbol{v}$・$\boldsymbol{v}$ を頂点とする平行四辺形は、回しても平行四辺形のままなので、$T(\boldsymbol{u}+\boldsymbol{v})=T(\boldsymbol{u})+T(\boldsymbol{v})$ です。$c\boldsymbol{u}$ は $\boldsymbol{u}$ と同じ原点を通る直線上にあり、回転は原点からの距離を変えないので、$T(c\boldsymbol{u})=cT(\boldsymbol{u})$ です。よって $T$ は線形写像です。$\boldsymbol{e}_1=(1,0)$ を $\theta$ 回すと $(\cos\theta,\sin\theta)$、$\boldsymbol{e}_2=(0,1)$ を $\theta$ 回すと $(-\sin\theta,\cos\theta)$ です。これらを順に第 $1$ 列・第 $2$ 列に並べると、表現行列は $\begin{pmatrix}\cos\theta & -\sin\theta \\ \sin\theta & \cos\theta\end{pmatrix}$ です。
 
 ---
 
@@ -92,7 +94,7 @@ $$T(\boldsymbol{x}) = T\left(\sum_{i=1}^n x_i \boldsymbol{e}_i\right) = \sum_{i=
 
 ## 次元定理
 
-$\dim(\ker T)$ を**退化次数**（nullity）、$\dim(\mathrm{Im}\, T)$ を**階数**（rank）といいます。
+$\dim(\mathrm{Im}\,T)$ を $T$ の**階数**（rank）といいます。$T$ の表現行列を $A$ とするとき、$\dim(\mathrm{Im}\,T)$ を $\mathrm{rank}(A)$ とも書き、$A$ の階数といいます。
 
 **次元定理**：$T: \mathbb{R}^n \to \mathbb{R}^m$ が線形写像ならば、
 
@@ -118,7 +120,7 @@ $$d_1\boldsymbol{v}_1 + \cdots + d_k\boldsymbol{v}_k - c_{k+1}\boldsymbol{v}_{k+
 
 で、$\boldsymbol{v}_1,\ldots,\boldsymbol{v}_n$ は基底なので線形独立です。線形独立の定義より係数はすべて $0$ で、特に $c_{k+1}=\cdots=c_n=0$ です。
 
-以上より $T(\boldsymbol{v}_{k+1}), \ldots, T(\boldsymbol{v}_n)$ は $\mathrm{Im}\,T$ の基底なので $\dim(\mathrm{Im}\,T) = n-k$、すなわち $\dim(\ker T) + \dim(\mathrm{Im}\,T) = k + (n-k) = n$。$\blacksquare$
+以上より $T(\boldsymbol{v}_{k+1}), \ldots, T(\boldsymbol{v}_n)$ は $\mathrm{Im}\,T$ の基底なので $\dim(\mathrm{Im}\,T) = n-k$、すなわち $\dim(\ker T) + \dim(\mathrm{Im}\,T) = k + (n-k) = n$。$\square$
 
 **例**：$A = \begin{pmatrix}1&2&3\\2&4&6\end{pmatrix}$ を表現行列とする線形写像 $T: \mathbb{R}^3 \to \mathbb{R}^2$、$T(\boldsymbol{x}) = A\boldsymbol{x}$ を考えます。$\mathrm{Im}\,T$ は $A$ の列 $\begin{pmatrix}1\\2\end{pmatrix}$、$\begin{pmatrix}2\\4\end{pmatrix}$、$\begin{pmatrix}3\\6\end{pmatrix}$ が張る空間です。2列目・3列目はそれぞれ1列目の $2$ 倍・$3$ 倍なので、$\mathrm{Im}\,T$ は $\begin{pmatrix}1\\2\end{pmatrix}$ が張る1次元の空間で、$\mathrm{rank}(A) = \dim(\mathrm{Im}\,T) = 1$ です。次元定理より $\dim(\ker T) = 3 - 1 = 2$ です。
 
@@ -132,19 +134,24 @@ $$\boldsymbol{x} = \begin{pmatrix}-2s-3t\\ s\\ t\end{pmatrix} = s\begin{pmatrix}
 
 ## 全射・単射の条件
 
+この節では、$T:\mathbb{R}^n\to\mathbb{R}^m$ を線形写像とし、その表現行列を $A$ とします。$T$ が**単射**であるとは、$T(\boldsymbol{u})=T(\boldsymbol{v})$ ならば $\boldsymbol{u}=\boldsymbol{v}$ となることです。$T$ が**全射**であるとは、$\mathrm{Im}\,T=\mathbb{R}^m$ となることです。つまり、$\mathbb{R}^m$ のどのベクトルも、ある $\boldsymbol{x}$ の像 $T(\boldsymbol{x})$ になっています。
+
 **命題**：$T$ が単射であることと $\ker T = \{\boldsymbol{0}\}$ は同値である。
 
-**証明**：$T$ が単射ならば、$T(\boldsymbol{x})=\boldsymbol{0}=T(\boldsymbol{0})$ を満たす $\boldsymbol{x}$ は $\boldsymbol{x}=\boldsymbol{0}$ に限られるので $\ker T=\{\boldsymbol{0}\}$。逆に $\ker T=\{\boldsymbol{0}\}$ とすると、$T(\boldsymbol{u})=T(\boldsymbol{v})$ から線形性より $T(\boldsymbol{u}-\boldsymbol{v})=\boldsymbol{0}$、すなわち $\boldsymbol{u}-\boldsymbol{v}\in\ker T=\{\boldsymbol{0}\}$ なので $\boldsymbol{u}=\boldsymbol{v}$。よって単射です。$\blacksquare$
+**証明**：$T$ が単射ならば、$T(\boldsymbol{x})=\boldsymbol{0}=T(\boldsymbol{0})$ を満たす $\boldsymbol{x}$ は $\boldsymbol{x}=\boldsymbol{0}$ に限られるので $\ker T=\{\boldsymbol{0}\}$。逆に $\ker T=\{\boldsymbol{0}\}$ とすると、$T(\boldsymbol{u})=T(\boldsymbol{v})$ から線形性より $T(\boldsymbol{u}-\boldsymbol{v})=\boldsymbol{0}$、すなわち $\boldsymbol{u}-\boldsymbol{v}\in\ker T=\{\boldsymbol{0}\}$ なので $\boldsymbol{u}=\boldsymbol{v}$。よって単射です。$\square$
 
 $\ker T=\{\boldsymbol{0}\}$ は $\dim(\ker T)=0$ と同じなので、次元定理より $\dim(\mathrm{Im}\,T)=n$、すなわち $\mathrm{rank}(A)=n$ と同値です。まとめると、
 
 - $T$ が単射 $\iff$ $\ker T = \{\boldsymbol{0}\}$ $\iff$ $\mathrm{rank}(A) = n$
 - $T$ が全射 $\iff$ $\mathrm{Im}\, T = \mathbb{R}^m$（定義より）$\iff$ $\mathrm{rank}(A) = m$
-- $n = m$ のとき、全射 $\iff$ 単射
+- $n = m$ のとき、$T$ が単射 $\iff$ $T$ が全射 $\iff$ $A$ が正則
 
-2つ目の後半の同値は次のとおりです。$\mathrm{Im}\,T = \mathbb{R}^m$ なら $\dim(\mathrm{Im}\,T) = m$ です。逆に $\dim(\mathrm{Im}\,T) = m$ なら、$\mathrm{Im}\,T$ は次元 $m$ の $\mathbb{R}^m$ の部分空間なので、準備の (c) より $\mathrm{Im}\,T = \mathbb{R}^m$ です。3つ目は、$n=m$ のとき単射 $\iff \mathrm{rank}(A)=n$、全射 $\iff \mathrm{rank}(A)=m=n$ と、条件が一致することから従います。
+$\mathrm{Im}\,T=\mathbb{R}^m\iff\mathrm{rank}(A)=m$ は次のとおりです。$\mathrm{rank}(A)=\dim(\mathrm{Im}\,T)$ です。$\mathrm{Im}\,T=\mathbb{R}^m$ なら、$\mathrm{rank}(A)=\dim\mathbb{R}^m=m$ です。逆に $\mathrm{rank}(A)=m$ なら、$\mathrm{Im}\,T$ は次元 $m$ の $\mathbb{R}^m$ の部分空間なので、準備の (c) より $\mathrm{Im}\,T=\mathbb{R}^m$ です。
 
-なお、$n=m$ のとき、これらの条件は表現行列 $A$ が可逆であることとも同値であることが知られています（[逆行列](matrices-inverse.md)も参照）。
+$n=m$ のとき、単射 $\iff\mathrm{rank}(A)=n$、全射 $\iff\mathrm{rank}(A)=m=n$ で条件が一致するので、単射と全射は同値です。さらに、単射であることは $A$ が正則であることと同値です。前提記事[逆行列](matrices-inverse.md)では、$A$ が正則であることと $\det(A)\neq0$ が同値であることと、$\det(A)=0$ なら $A\boldsymbol{v}=\boldsymbol{0}$ を満たす $\boldsymbol{0}$ でないベクトル $\boldsymbol{v}$ があることを示しました。これを使います。
+
+- $A$ が正則なら、$T$ は単射です。$T(\boldsymbol{x})=T(\boldsymbol{y})$、すなわち $A\boldsymbol{x}=A\boldsymbol{y}$ なら、両辺に左から $A^{-1}$ を掛けると、$A^{-1}A=I$ より $\boldsymbol{x}=\boldsymbol{y}$ となります。
+- $A$ が正則でないなら、$T$ は単射ではありません。このとき $\det(A)=0$ なので、$A\boldsymbol{v}=\boldsymbol{0}$ を満たす $\boldsymbol{0}$ でない $\boldsymbol{v}$ があります。$T(\boldsymbol{v})=A\boldsymbol{v}=\boldsymbol{0}$ なので $\boldsymbol{v}\in\ker T$ となり、$\ker T\neq\{\boldsymbol{0}\}$ です。命題より、$T$ は単射ではありません。
 
 ---
 
