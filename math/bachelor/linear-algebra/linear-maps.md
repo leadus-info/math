@@ -21,45 +21,45 @@ requires:
     path: matrices-inverse.md
 ---
 
-## 「構造を保つ」変換
-
-地図を、ある地点（原点）を中心に固定して拡大コピーすると、原点は動かず、原点から見た矢印（ベクトル）は向きを保ったまま一様に引き伸ばされます。2つの矢印をつないだもの（和）を拡大しても、それぞれを拡大してからつないでも同じ結果です。このように「原点を動かさず、足し算とスカラー倍の構造を壊さない変換」が**線形写像**です。地図全体をずらす平行移動も直線を直線に移しますが、原点を動かすので線形写像ではありません。
-
----
-
 ## 線形写像の定義
 
-$\mathbb{R}^n$ から $\mathbb{R}^m$ への写像 $T$ が**線形写像**であるとは、任意の $\boldsymbol{u}, \boldsymbol{v} \in \mathbb{R}^n$ と $c \in \mathbb{R}$ に対して次が成り立つことです。
+地図を、ある地点（原点）を中心に固定して拡大コピーすると、原点は動かず、原点から見た矢印（ベクトル）は向きを保ったまま一様に引き伸ばされます。$2$ つの矢印をつないだもの（和）を拡大しても、それぞれを拡大してからつないでも同じ結果です。このように、足し算とスカラー倍の構造を壊さない変換が線形写像です。
 
-$$T(\boldsymbol{u} + \boldsymbol{v}) = T(\boldsymbol{u}) + T(\boldsymbol{v}), \qquad T(c\boldsymbol{u}) = cT(\boldsymbol{u})$$
+前提記事[行列](matrices.md)の「行列が定める写像」節では、写像 $T:\mathbb{R}^n\to\mathbb{R}^m$ が、すべての $\boldsymbol{u},\boldsymbol{v}\in\mathbb{R}^n$ と $c\in\mathbb{R}$ について $T(\boldsymbol{u}+\boldsymbol{v})=T(\boldsymbol{u})+T(\boldsymbol{v})$ と $T(c\boldsymbol{u})=cT(\boldsymbol{u})$ を満たすとき、$T$ を**線形写像**と定めました。$2$ つの条件がそれぞれ何を表すかも、同じ節で述べています。
 
-「先に足してから変換」と「先に変換してから足す」が同じ結果になる、という意味です。特に、2つ目の条件で $c=0$ とすると $T(\boldsymbol{0}) = T(0\cdot\boldsymbol{0}) = 0\,T(\boldsymbol{0}) = \boldsymbol{0}$ なので、$T(\boldsymbol{0}) = \boldsymbol{0}$ が常に成立します。原点を中心とする回転、原点を中心とする拡大縮小、原点を通る直線や平面への射影などは、すべてこの条件を満たします（平行移動のように原点を動かす変換は満たしません）。
+線形写像はいつも $T(\boldsymbol{0})=\boldsymbol{0}$ を満たします。前提記事[ベクトル](vectors.md)で示した $0\boldsymbol{v}=\boldsymbol{0}$ より、$\boldsymbol{0}=0\boldsymbol{0}$ です。$2$ つ目の条件で $c=0$、$\boldsymbol{u}=\boldsymbol{0}$ とすると $T(\boldsymbol{0})=T(0\boldsymbol{0})=0\,T(\boldsymbol{0})$ で、右辺は再び $0\boldsymbol{v}=\boldsymbol{0}$ より $\boldsymbol{0}$ です。このため、原点を動かす平行移動は線形写像ではありません。
+
+一般に、体 $F$ 上のベクトル空間の間の写像も、$\mathbb{R}^n$・$\mathbb{R}^m$ をそれらの空間に、$c\in\mathbb{R}$ を $c\in F$ に置き換えた同じ $2$ つの条件を満たすとき、線形写像といいます。本記事では、表現行列を扱うため、$\mathbb{R}^n$ から $\mathbb{R}^m$ への線形写像に限ります。表現行列を使わない結果（核と像が部分空間であること、次元定理、単射と核の関係）は、定義域が $n$ 次元のベクトル空間のときも同じ議論で成り立ちます。
 
 ---
 
-## 基本用語の確認
+## 部分空間
 
-以降の議論では「基底」「次元」「部分空間」という用語を使います。「基底」「次元」は前提記事([ベクトル](vectors.md)の「一般のベクトル空間」節)で既に定義済みなので、そちらを参照してください。「部分空間」はここで新たに定義します。
+$V$ をベクトル空間とし、$W$ を $V$ の部分集合とします。$\boldsymbol{0}\in W$ で、$W$ の $2$ つのベクトルの和も、$W$ のベクトルのスカラー倍も再び $W$ に属するとき、$W$ を $V$ の**部分空間**といいます。このとき、$W$ 自身も $V$ の加法とスカラー倍についてベクトル空間です。$\boldsymbol{v}\in W$ の逆元 $-\boldsymbol{v}$ も $W$ に属するからです。実際、前提記事[ベクトル](vectors.md)で示した $0\boldsymbol{v}=\boldsymbol{0}$ より $(-1)\boldsymbol{v}+\boldsymbol{v}=(-1+1)\boldsymbol{v}=0\boldsymbol{v}=\boldsymbol{0}$ なので $-\boldsymbol{v}=(-1)\boldsymbol{v}$ で、これはスカラー倍なので $W$ に属します。ほかの条件は、$V$ で成り立つ等式がそのまま $W$ でも成り立つことから従います。したがって、基底と次元は部分空間にもそのまま使えます。
 
-- **部分空間**：零ベクトルを含み、和とスカラー倍について閉じている部分集合 $W$ のことです。$W$は零ベクトルという加法の単位元をあらかじめ含み、和とスカラー倍について閉じているため、逆元(任意の$v \in W$について$-v=(-1)v$もスカラー倍の閉性から$W$に属する)を含め他のベクトル空間の公理は全体の空間から自然に継承されます。したがって、前提記事で参照した基底・次元の定義がそのまま部分空間にも適用できます。なお、1つのベクトル空間の基底に含まれるベクトルの個数は基底の取り方によらないことが知られており、前提記事の「次元」の定義はこれを前提にしています。本記事でもこの事実を用います。特に、$\mathbb{R}^n$ には標準基底（次節）という $n$ 個のベクトルからなる基底があるので、$\mathbb{R}^n$ の基底はどれもちょうど $n$ 個のベクトルからなります。
+前提記事[ベクトル](vectors.md)の「基底と次元」節で証明したとおり、基底をもつベクトル空間では、どの基底も同じ個数のベクトルからなります。同じ節で示したとおり、前提記事[行列](matrices.md)の基本ベクトル $\boldsymbol{e}_1,\ldots,\boldsymbol{e}_n$ は $\mathbb{R}^n$ の基底で、$\dim\mathbb{R}^n=n$ です。したがって、$\mathbb{R}^n$ の基底はどれもちょうど $n$ 個のベクトルからなります。基底 $\boldsymbol{e}_1,\ldots,\boldsymbol{e}_n$ を、$\mathbb{R}^n$ の**標準基底**といいます。
 
-次元定理の証明に使う事実を、ここで準備しておきます。出発点は、前提記事で述べた「$\mathbb{R}^n$ の線形独立なベクトルの組は最大 $n$ 個」という事実です。
+---
 
-**補題**：$\boldsymbol{w}_1, \ldots, \boldsymbol{w}_r$ が線形独立で、$\boldsymbol{v}$ がそれらの線形結合で表せないならば、$\boldsymbol{w}_1, \ldots, \boldsymbol{w}_r, \boldsymbol{v}$ も線形独立である。
+## 基底の拡張
+
+次元定理と全射の判定で使う事実を、ここで準備します。出発点は、前提記事[ベクトル](vectors.md)で示した「$\mathbb{R}^n$ の線形独立なベクトルの組は最大 $n$ 個」という事実です。また、ベクトルを $1$ つも含まない組（空の組）の線形結合は $\boldsymbol{0}$ と約束します。
+
+**補題**：$\boldsymbol{w}_1, \ldots, \boldsymbol{w}_r$ が線形独立で（$r=0$ の空の組でもよい）、$\boldsymbol{v}$ がそれらの線形結合で表せないならば、$\boldsymbol{w}_1, \ldots, \boldsymbol{w}_r, \boldsymbol{v}$ も線形独立である。
 
 **証明**：$a_1\boldsymbol{w}_1 + \cdots + a_r\boldsymbol{w}_r + b\boldsymbol{v} = \boldsymbol{0}$ とします。$b \neq 0$ なら $\boldsymbol{v} = -\frac{1}{b}(a_1\boldsymbol{w}_1 + \cdots + a_r\boldsymbol{w}_r)$ となり、$\boldsymbol{v}$ が線形結合で表せないことに反します。よって $b=0$ で、残る式 $a_1\boldsymbol{w}_1 + \cdots + a_r\boldsymbol{w}_r = \boldsymbol{0}$ と $\boldsymbol{w}_1, \ldots, \boldsymbol{w}_r$ の線形独立性から $a_1 = \cdots = a_r = 0$ です。$\square$
 
-この補題から、次の3つが従います。いずれも「線形結合で表せないベクトルを付け加える」操作をくり返します。付け加えるたびに線形独立な組が1つ大きくなり、$\mathbb{R}^n$ の線形独立な組は最大 $n$ 個なので、この操作は $n$ 回以内に止まります。止まったとき、付け加えられるベクトルはもうないので、それまでの組がすべてを張っています。
+線形独立な組から始めて、「組の線形結合で表せない $X$ のベクトルを $1$ つ組に付け加える」操作をくり返します。$X$ は、(a) では $W$、(b) では $\mathbb{R}^n$ です。補題より、付け加えた後の組も線形独立で、$1$ つ大きくなります。$\mathbb{R}^n$ の線形独立な組は最大 $n$ 個なので、この操作は $n$ 回以内に止まります。止まったとき、$X$ のどのベクトルも組の線形結合で表せるので、組は $X$ を張ります。組は線形独立でもあるので、$X$ の基底です。
 
-- **(a) 部分空間は基底をもつ**：$\mathbb{R}^n$ の部分空間 $W$ について、$W$ のベクトルを上の操作で付け加えていくと、$n$ 個以下のベクトルからなる $W$ の基底が得られます（$W=\{\boldsymbol{0}\}$ のときは、ベクトルを1つも含まない組を基底とし、次元は $0$ とします）。
-- **(b) 基底の拡張**：$W$ の基底に、$\mathbb{R}^n$ のベクトルを上の操作で付け加えていくと、$\mathbb{R}^n$ の基底が得られます。$\mathbb{R}^n$ の基底はちょうど $n$ 個のベクトルからなるので、もとの基底が $k$ 個なら、付け加えるベクトルはちょうど $n-k$ 個です。
+- **(a) 部分空間は基底をもつ**：$\mathbb{R}^n$ の部分空間 $W$ について、空の組から始め、$X=W$ として操作を行うと、$n$ 個以下のベクトルからなる $W$ の基底が得られます。$W=\{\boldsymbol{0}\}$ なら、$\boldsymbol{0}$ は空の組の線形結合なので、空の組のまま止まります。これは、$\{\boldsymbol{0}\}$ の基底を空の組とし、次元を $0$ とする前提記事「ベクトル」の約束と一致します。
+- **(b) 基底の拡張**：$W$ の基底から始め、$X=\mathbb{R}^n$ として操作を行うと、$\mathbb{R}^n$ の基底が得られます。$\mathbb{R}^n$ の基底はちょうど $n$ 個のベクトルからなるので、もとの基底が $k$ 個なら、付け加えるベクトルはちょうど $n-k$ 個です。
 - **(c) 次元が全体と等しい部分空間は全体**：$\mathbb{R}^m$ の部分空間 $W$ の次元が $m$ ならば $W = \mathbb{R}^m$ です。$W$ の基底（$m$ 個）が $\mathbb{R}^m$ を張らないとすると、その線形結合で表せないベクトルを付け加えて、補題より $m+1$ 個の線形独立な組が得られ、「最大 $m$ 個」に反するからです。
 
 ---
 
 ## 表現行列
 
-$T:\mathbb{R}^n\to\mathbb{R}^m$ を線形写像とします。$\boldsymbol{e}_1,\ldots,\boldsymbol{e}_n$ は、前提記事[行列](matrices.md)の基本ベクトルです。$\boldsymbol{e}_i$ は、第 $i$ 成分だけが $1$ で他の成分が $0$ の $\mathbb{R}^n$ のベクトルです。各 $T(\boldsymbol{e}_i)$ は $\mathbb{R}^m$ のベクトルなので、$T(\boldsymbol{e}_i)$ を第 $i$ 列に並べると $m\times n$ 行列ができます。この行列を $A=\begin{pmatrix}T(\boldsymbol{e}_1)&\cdots&T(\boldsymbol{e}_n)\end{pmatrix}$ と書きます。
+$T:\mathbb{R}^n\to\mathbb{R}^m$ を線形写像、$\boldsymbol{e}_1,\ldots,\boldsymbol{e}_n$ を $\mathbb{R}^n$ の標準基底とします。各 $T(\boldsymbol{e}_i)$ は $\mathbb{R}^m$ のベクトルなので、$T(\boldsymbol{e}_i)$ を第 $i$ 列に並べると $m\times n$ 行列ができます。この行列を $A=\begin{pmatrix}T(\boldsymbol{e}_1)&\cdots&T(\boldsymbol{e}_n)\end{pmatrix}$ と書きます。
 
 **定理**：任意の $\boldsymbol{x}\in\mathbb{R}^n$ について $T(\boldsymbol{x})=A\boldsymbol{x}$ が成り立つ。
 
@@ -71,9 +71,13 @@ $$T(\boldsymbol{x}) = T\left(\sum_{i=1}^n x_i \boldsymbol{e}_i\right) = \sum_{i=
 
 すべての $\boldsymbol{x}$ について $T(\boldsymbol{x})=B\boldsymbol{x}$ となる $m\times n$ 行列 $B$ は、$A$ に限られます。$\boldsymbol{x}=\boldsymbol{e}_j$ とすると、$B\boldsymbol{e}_j=T(\boldsymbol{e}_j)=A\boldsymbol{e}_j$ です。前提記事「行列」より、$B\boldsymbol{e}_j$ は $B$ の第 $j$ 列、$A\boldsymbol{e}_j$ は $A$ の第 $j$ 列です。よって、すべての $j$ で列が一致し、$B=A$ です。
 
-したがって、$\mathbb{R}^n$ から $\mathbb{R}^m$ へのどの線形写像も、ただ $1$ つの行列で表せます。$\boldsymbol{e}_1,\ldots,\boldsymbol{e}_n$ は $\mathbb{R}^n$ の基底で（前提記事[ベクトル](vectors.md)の「基底と次元」節）、**標準基底**といいます。この $A$ を、$T$ の標準基底に関する**表現行列**といいます。以下では、単に表現行列といいます。
+したがって、$\mathbb{R}^n$ から $\mathbb{R}^m$ へのどの線形写像も、ただ $1$ つの行列で表せます。この $A$ を、$T$ の標準基底に関する**表現行列**といいます。$\mathbb{R}^n$ の別の基底 $\boldsymbol{v}_1,\ldots,\boldsymbol{v}_n$ について $T(\boldsymbol{v}_i)$ を列に並べた行列は、一般には $A$ と異なるので、どの基底を使ったかを添えて呼びます。
 
-**例**：$T:\mathbb{R}^2\to\mathbb{R}^2$ を、原点を中心とする反時計回りの $\theta$ 回転とします。任意の $\boldsymbol{u},\boldsymbol{v}\in\mathbb{R}^2$ と $c\in\mathbb{R}$ について、$\boldsymbol{0}$・$\boldsymbol{u}$・$\boldsymbol{u}+\boldsymbol{v}$・$\boldsymbol{v}$ を頂点とする平行四辺形は、回しても平行四辺形のままなので、$T(\boldsymbol{u}+\boldsymbol{v})=T(\boldsymbol{u})+T(\boldsymbol{v})$ です。$c\boldsymbol{u}$ は $\boldsymbol{u}$ と同じ原点を通る直線上にあり、回転は原点からの距離を変えないので、$T(c\boldsymbol{u})=cT(\boldsymbol{u})$ です。よって $T$ は線形写像です。$\boldsymbol{e}_1=(1,0)$ を $\theta$ 回すと $(\cos\theta,\sin\theta)$、$\boldsymbol{e}_2=(0,1)$ を $\theta$ 回すと $(-\sin\theta,\cos\theta)$ です。これらを順に第 $1$ 列・第 $2$ 列に並べると、表現行列は $\begin{pmatrix}\cos\theta & -\sin\theta \\ \sin\theta & \cos\theta\end{pmatrix}$ です。
+**例**：$T:\mathbb{R}^2\to\mathbb{R}^2$ を、原点を中心とする反時計回りの $\theta$ 回転とします。$\boldsymbol{x}=(x,y)$ を $(r\cos\varphi,\ r\sin\varphi)$ $(r\geqq0)$ と表すと、$T$ は $\boldsymbol{x}$ を $(r\cos(\varphi+\theta),\ r\sin(\varphi+\theta))$ に移します。加法定理より、次が成り立ちます。
+
+$$T(\boldsymbol{x})=\begin{pmatrix}r\cos\varphi\cos\theta-r\sin\varphi\sin\theta\\r\sin\varphi\cos\theta+r\cos\varphi\sin\theta\end{pmatrix}=\begin{pmatrix}x\cos\theta-y\sin\theta\\x\sin\theta+y\cos\theta\end{pmatrix}=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}$$
+
+右辺の行列を $R$ とすると、$T$ は $R$ が定める写像です。前提記事[行列](matrices.md)の「行列が定める写像」節より、行列が定める写像は線形写像なので、$T$ は線形写像で、その表現行列は $R$ です。$R$ の第 $1$ 列 $(\cos\theta,\sin\theta)$ と第 $2$ 列 $(-\sin\theta,\cos\theta)$ は、それぞれ $\boldsymbol{e}_1$・$\boldsymbol{e}_2$ を $\theta$ 回した先で、定理のとおりです。
 
 ---
 
@@ -88,7 +92,7 @@ $$T(\boldsymbol{x}) = T\left(\sum_{i=1}^n x_i \boldsymbol{e}_i\right) = \sum_{i=
 - $\ker T$：$T(\boldsymbol{0})=\boldsymbol{0}$ より $\boldsymbol{0} \in \ker T$。$\boldsymbol{u}, \boldsymbol{v} \in \ker T$、$c \in \mathbb{R}$ なら、線形性より $T(\boldsymbol{u}+\boldsymbol{v}) = T(\boldsymbol{u})+T(\boldsymbol{v}) = \boldsymbol{0}$、$T(c\boldsymbol{u}) = cT(\boldsymbol{u}) = \boldsymbol{0}$ なので、$\boldsymbol{u}+\boldsymbol{v}$、$c\boldsymbol{u}$ も $\ker T$ に属します。
 - $\mathrm{Im}\,T$：$\boldsymbol{0} = T(\boldsymbol{0}) \in \mathrm{Im}\,T$。$T(\boldsymbol{u})$、$T(\boldsymbol{v}) \in \mathrm{Im}\,T$ なら、線形性より $T(\boldsymbol{u})+T(\boldsymbol{v}) = T(\boldsymbol{u}+\boldsymbol{v})$、$cT(\boldsymbol{u}) = T(c\boldsymbol{u})$ もある元の像なので $\mathrm{Im}\,T$ に属します。
 
-よって、準備の (a) より $\ker T$ と $\mathrm{Im}\,T$ はどちらも基底をもち、次元が定まります。
+よって、「基底の拡張」節の (a) より $\ker T$ と $\mathrm{Im}\,T$ はどちらも基底をもち、次元が定まります。
 
 ---
 
@@ -100,7 +104,7 @@ $\dim(\mathrm{Im}\,T)$ を $T$ の**階数**（rank）といいます。$T$ の�
 
 $$\dim(\ker T) + \dim(\mathrm{Im}\, T) = n$$
 
-**証明**：$\ker T$ の基底を $\boldsymbol{v}_1, \ldots, \boldsymbol{v}_k$（$k = \dim\ker T$）とし、準備の (b) により、これを $\mathbb{R}^n$ の基底 $\boldsymbol{v}_1, \ldots, \boldsymbol{v}_k, \boldsymbol{v}_{k+1}, \ldots, \boldsymbol{v}_n$ に拡張します。
+**証明**：$\ker T$ の基底を $\boldsymbol{v}_1, \ldots, \boldsymbol{v}_k$（$k = \dim\ker T$）とし、「基底の拡張」節の (b) により、これを $\mathbb{R}^n$ の基底 $\boldsymbol{v}_1, \ldots, \boldsymbol{v}_k, \boldsymbol{v}_{k+1}, \ldots, \boldsymbol{v}_n$ に拡張します。
 
 $T(\boldsymbol{v}_{k+1}), \ldots, T(\boldsymbol{v}_n)$ が $\mathrm{Im}\,T$ の基底であること、すなわち $\mathrm{Im}\,T$ を張ることと線形独立であることを示せば、$\dim(\mathrm{Im}\,T) = n-k$ が言えて定理が従います。
 
@@ -146,7 +150,7 @@ $\ker T=\{\boldsymbol{0}\}$ は $\dim(\ker T)=0$ と同じなので、次元定�
 - $T$ が全射 $\iff$ $\mathrm{Im}\, T = \mathbb{R}^m$（定義より）$\iff$ $\mathrm{rank}(A) = m$
 - $n = m$ のとき、$T$ が単射 $\iff$ $T$ が全射 $\iff$ $A$ が正則
 
-$\mathrm{Im}\,T=\mathbb{R}^m\iff\mathrm{rank}(A)=m$ は次のとおりです。$\mathrm{rank}(A)=\dim(\mathrm{Im}\,T)$ です。$\mathrm{Im}\,T=\mathbb{R}^m$ なら、$\mathrm{rank}(A)=\dim\mathbb{R}^m=m$ です。逆に $\mathrm{rank}(A)=m$ なら、$\mathrm{Im}\,T$ は次元 $m$ の $\mathbb{R}^m$ の部分空間なので、準備の (c) より $\mathrm{Im}\,T=\mathbb{R}^m$ です。
+$\mathrm{Im}\,T=\mathbb{R}^m\iff\mathrm{rank}(A)=m$ は次のとおりです。$\mathrm{rank}(A)=\dim(\mathrm{Im}\,T)$ です。$\mathrm{Im}\,T=\mathbb{R}^m$ なら、$\mathrm{rank}(A)=\dim\mathbb{R}^m=m$ です。逆に $\mathrm{rank}(A)=m$ なら、$\mathrm{Im}\,T$ は次元 $m$ の $\mathbb{R}^m$ の部分空間なので、「基底の拡張」節の (c) より $\mathrm{Im}\,T=\mathbb{R}^m$ です。
 
 $n=m$ のとき、単射 $\iff\mathrm{rank}(A)=n$、全射 $\iff\mathrm{rank}(A)=m=n$ で条件が一致するので、単射と全射は同値です。さらに、単射であることは $A$ が正則であることと同値です。前提記事[逆行列](matrices-inverse.md)では、$A$ が正則であることと $\det(A)\neq0$ が同値であることと、$\det(A)=0$ なら $A\boldsymbol{v}=\boldsymbol{0}$ を満たす $\boldsymbol{0}$ でないベクトル $\boldsymbol{v}$ があることを示しました。これを使います。
 
