@@ -27,9 +27,9 @@ requires:
 
 前提記事[行列](matrices.md)の「行列が定める写像」節では、写像 $T:\mathbb{R}^n\to\mathbb{R}^m$ が、すべての $\boldsymbol{u},\boldsymbol{v}\in\mathbb{R}^n$ と $c\in\mathbb{R}$ について $T(\boldsymbol{u}+\boldsymbol{v})=T(\boldsymbol{u})+T(\boldsymbol{v})$ と $T(c\boldsymbol{u})=cT(\boldsymbol{u})$ を満たすとき、$T$ を**線形写像**と定めました。$2$ つの条件がそれぞれ何を表すかも、同じ節で述べています。
 
-線形写像はいつも $T(\boldsymbol{0})=\boldsymbol{0}$ を満たします。前提記事[ベクトル](vectors.md)で示した $0\boldsymbol{v}=\boldsymbol{0}$ より、$\boldsymbol{0}=0\boldsymbol{0}$ です。$2$ つ目の条件で $c=0$、$\boldsymbol{u}=\boldsymbol{0}$ とすると $T(\boldsymbol{0})=T(0\boldsymbol{0})=0\,T(\boldsymbol{0})$ で、右辺は再び $0\boldsymbol{v}=\boldsymbol{0}$ より $\boldsymbol{0}$ です。このため、原点を動かす平行移動は線形写像ではありません。
+線形写像はいつも $T(\boldsymbol{0})=\boldsymbol{0}$ を満たします。前提記事[ベクトル](vectors.md)で示した $0\boldsymbol{v}=\boldsymbol{0}$ で $\boldsymbol{v}=\boldsymbol{0}$ とすると、$\boldsymbol{0}=0\boldsymbol{0}$ です。$2$ つ目の条件で $c=0$、$\boldsymbol{u}=\boldsymbol{0}$ とすると、$T(\boldsymbol{0})=T(0\boldsymbol{0})=0\,T(\boldsymbol{0})$ です。右辺は、$0\boldsymbol{v}=\boldsymbol{0}$ で $\boldsymbol{v}=T(\boldsymbol{0})$ とした場合なので、$\boldsymbol{0}$ です。このため、原点を動かす平行移動は線形写像ではありません。
 
-一般に、体 $F$ 上のベクトル空間の間の写像も、$\mathbb{R}^n$・$\mathbb{R}^m$ をそれらの空間に、$c\in\mathbb{R}$ を $c\in F$ に置き換えた同じ $2$ つの条件を満たすとき、線形写像といいます。本記事では、表現行列を扱うため、$\mathbb{R}^n$ から $\mathbb{R}^m$ への線形写像に限ります。表現行列を使わない結果（核と像が部分空間であること、次元定理、単射と核の関係）は、定義域が $n$ 次元のベクトル空間のときも同じ議論で成り立ちます。
+一般のベクトル空間の間の写像も、同じ $2$ つの条件で線形写像を定めます。本記事では、表現行列を扱うため、$\mathbb{R}^n$ から $\mathbb{R}^m$ への線形写像に限ります。
 
 ---
 
@@ -49,7 +49,7 @@ $V$ をベクトル空間とし、$W$ を $V$ の部分集合とします。$\bo
 
 **証明**：$a_1\boldsymbol{w}_1 + \cdots + a_r\boldsymbol{w}_r + b\boldsymbol{v} = \boldsymbol{0}$ とします。$b \neq 0$ なら $\boldsymbol{v} = -\frac{1}{b}(a_1\boldsymbol{w}_1 + \cdots + a_r\boldsymbol{w}_r)$ となり、$\boldsymbol{v}$ が線形結合で表せないことに反します。よって $b=0$ で、残る式 $a_1\boldsymbol{w}_1 + \cdots + a_r\boldsymbol{w}_r = \boldsymbol{0}$ と $\boldsymbol{w}_1, \ldots, \boldsymbol{w}_r$ の線形独立性から $a_1 = \cdots = a_r = 0$ です。$\square$
 
-線形独立な組から始めて、「組の線形結合で表せない $X$ のベクトルを $1$ つ組に付け加える」操作をくり返します。$X$ は、(a) では $W$、(b) では $\mathbb{R}^n$ です。補題より、付け加えた後の組も線形独立で、$1$ つ大きくなります。$\mathbb{R}^n$ の線形独立な組は最大 $n$ 個なので、この操作は $n$ 回以内に止まります。止まったとき、$X$ のどのベクトルも組の線形結合で表せるので、組は $X$ を張ります。組は線形独立でもあるので、$X$ の基底です。
+$\mathbb{R}^n$ の部分空間 $X$ について、$X$ のベクトルからなる線形独立な組から始めて、「組の線形結合で表せない $X$ のベクトルを $1$ つ組に付け加える」操作をくり返します。補題より、付け加えた後の組も線形独立で、$1$ つ大きくなります。$\mathbb{R}^n$ の線形独立な組は最大 $n$ 個なので、この操作は $n$ 回以内に止まります。止まったとき、$X$ のどのベクトルも組の線形結合で表せるので、組は $X$ を張ります。組は線形独立でもあるので、$X$ の基底です。
 
 - **(a) 部分空間は基底をもつ**：$\mathbb{R}^n$ の部分空間 $W$ について、空の組から始め、$X=W$ として操作を行うと、$n$ 個以下のベクトルからなる $W$ の基底が得られます。$W=\{\boldsymbol{0}\}$ なら、$\boldsymbol{0}$ は空の組の線形結合なので、空の組のまま止まります。これは、$\{\boldsymbol{0}\}$ の基底を空の組とし、次元を $0$ とする前提記事「ベクトル」の約束と一致します。
 - **(b) 基底の拡張**：$W$ の基底から始め、$X=\mathbb{R}^n$ として操作を行うと、$\mathbb{R}^n$ の基底が得られます。$\mathbb{R}^n$ の基底はちょうど $n$ 個のベクトルからなるので、もとの基底が $k$ 個なら、付け加えるベクトルはちょうど $n-k$ 個です。
@@ -71,7 +71,7 @@ $$T(\boldsymbol{x}) = T\left(\sum_{i=1}^n x_i \boldsymbol{e}_i\right) = \sum_{i=
 
 すべての $\boldsymbol{x}$ について $T(\boldsymbol{x})=B\boldsymbol{x}$ となる $m\times n$ 行列 $B$ は、$A$ に限られます。$\boldsymbol{x}=\boldsymbol{e}_j$ とすると、$B\boldsymbol{e}_j=T(\boldsymbol{e}_j)=A\boldsymbol{e}_j$ です。前提記事「行列」より、$B\boldsymbol{e}_j$ は $B$ の第 $j$ 列、$A\boldsymbol{e}_j$ は $A$ の第 $j$ 列です。よって、すべての $j$ で列が一致し、$B=A$ です。
 
-したがって、$\mathbb{R}^n$ から $\mathbb{R}^m$ へのどの線形写像も、ただ $1$ つの行列で表せます。この $A$ を、$T$ の標準基底に関する**表現行列**といいます。$\mathbb{R}^n$ の別の基底 $\boldsymbol{v}_1,\ldots,\boldsymbol{v}_n$ について $T(\boldsymbol{v}_i)$ を列に並べた行列は、一般には $A$ と異なるので、どの基底を使ったかを添えて呼びます。
+したがって、$\mathbb{R}^n$ から $\mathbb{R}^m$ へのどの線形写像も、ただ $1$ つの行列で表せます。この $A$ を、$T$ の標準基底に関する**表現行列**といいます。以下では、単に表現行列といいます。
 
 **例**：$T:\mathbb{R}^2\to\mathbb{R}^2$ を、原点を中心とする反時計回りの $\theta$ 回転とします。$\boldsymbol{x}=(x,y)$ を $(r\cos\varphi,\ r\sin\varphi)$ $(r\geqq0)$ と表すと、$T$ は $\boldsymbol{x}$ を $(r\cos(\varphi+\theta),\ r\sin(\varphi+\theta))$ に移します。加法定理より、次が成り立ちます。
 
